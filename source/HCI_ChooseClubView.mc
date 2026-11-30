@@ -19,10 +19,8 @@ class HCI_ChooseClubView extends WatchUi.View {
         var rowH = h * 12 / 100;
         var rowW = w * 62 / 100;
         var rowX = cx - rowW / 2;
-        var clubs = ["Driver", "3 Wood", "5 Iron", "7 Iron", "Wedge"];
-        var yards = ["245 yd", "220 yd", "178 yd", "154 yd", "95 yd"];
         var startY = h * 39 / 100;
-        var selected = 3;
+        var app = getApp();
 
         dc.setColor(BG, BG);
         dc.clear();
@@ -31,9 +29,9 @@ class HCI_ChooseClubView extends WatchUi.View {
         dc.drawText(cx, h * 16 / 100, Graphics.FONT_XTINY, "CHOOSE CLUB",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        for (var i = 0; i < clubs.size(); i++) {
+        for (var i = 0; i < app.clubCount(); i++) {
             var y = startY + i * rowH;
-            if (i == selected) {
+            if (i == app.selectedClubIndex) {
                 dc.setColor(LIME, BG);
                 dc.fillRoundedRectangle(rowX, y - rowH / 2, rowW, rowH, rowH / 2);
                 dc.setColor(BG, Graphics.COLOR_TRANSPARENT);
@@ -41,9 +39,9 @@ class HCI_ChooseClubView extends WatchUi.View {
                 dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
             }
 
-            dc.drawText(rowX + rowW * 10 / 100, y, Graphics.FONT_XTINY, clubs[i],
+            dc.drawText(rowX + rowW * 10 / 100, y, Graphics.FONT_XTINY, app.clubNameAt(i),
                 Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
-            dc.drawText(rowX + rowW * 90 / 100, y, Graphics.FONT_XTINY, yards[i],
+            dc.drawText(rowX + rowW * 90 / 100, y, Graphics.FONT_XTINY, app.clubYardsAt(i),
                 Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
         }
     }
