@@ -7,23 +7,25 @@ Current target: **Forerunner 165 (fr165)**, Connect IQ API 5.2.0.
 ## Features
 
 - **Start screen:** shows the current hole, par, and yardage from the scorecard for holes 1 to 5. UP and DOWN change the hole.
-- **Locate ball:** press SELECT at your ball to save your GPS position for that hole.
-- **Distance screen:** shows the yardage from the saved ball to the mapped green center, with the hole number and a flag graphic. UP and DOWN change the hole, and BACK returns to the start screen.
+- **Choose club:** UP and DOWN select a club; SELECT continues to shot tracking.
+- **Track shot:** shows GPS readiness and the selected club. Press SELECT at impact to record the shot's GPS start position.
+- **Locate ball:** press SELECT at the ball to save its GPS position for that hole.
+- **Distance screen:** shows the yardage from the saved ball to the mapped green center, plus the recorded shot length. SELECT advances to the next hole; BACK returns to the current hole's start screen.
 - **Saved positions:** each hole's ball position is stored on the watch and kept after the app closes.
 
 ## Screen Flow
 
 ```
-Start (hole 1-5) --SELECT--> Locate ball --SELECT (saves ball)--> Distance
-      ^                                                             |
-      +-------------------------- BACK -----------------------------+
+Start --SELECT--> Choose club --SELECT--> Track shot --SELECT at impact--> Locate ball --SELECT--> Distance
+  ^                                                                                              |
+  +-------------------------------------- SELECT: next hole -------------------------------------+
 ```
 
-| Button | Start | Locate | Distance |
-|---|---|---|---|
-| UP / DOWN | Change hole | - | Change hole |
-| SELECT | Open locate | Save ball, open distance | - |
-| BACK | Exit app | Return to start | Return to start |
+| Button | Start | Choose club | Track shot | Locate ball | Distance |
+|---|---|---|---|---|---|
+| UP / DOWN | Change hole | Change club | - | - | - |
+| SELECT | Open club selection | Confirm club | Record shot GPS | Save ball GPS | Next hole |
+| BACK | Exit app | Return to start | Return to start | Return to start | Return to start |
 
 ## Project Structure
 
@@ -44,8 +46,11 @@ HCI-GOLF/
     ├── HCI-GOLFApp.mc        App class: GPS, holes, saved balls, scorecard data
     ├── HCI-StartDelegate.mc   Button handling for the start, locate, and distance screens
     ├── HCI_StartHoleView.mc  Start screen
+    ├── HCI_ChooseClubView.mc Club selection screen
+    ├── HCI_TrackShotView.mc  Shot tracking screen
     ├── HCI_LocateBallView.mc Locate screen
-    ├── HCI_DistanceView.mc   Distance screen
+    ├── HCI_DistanceView.mc   Distance and shot length screen
+    ├── HCI_RecommendationView.mc Recommendation screen design (not in active flow)
     └── GolfGeo.mc           Distance and geometry calculations
 ```
 
@@ -71,17 +76,18 @@ Distances are straight-line estimates from mapped geometry. They are not the dai
 
 1. Build and run the `HCI-GOLF` target on fr165.
 2. Start screen: confirm `HOLE 1` and the par and yardage line appear. Press UP and DOWN to change holes, and check that they wrap from 5 to 1.
-3. Set a simulator position near the hole 1 tee (41.2492834, -96.0099062), then press START.
-4. Locate screen: press SELECT. The distance screen should appear with a number.
-5. Move the simulator position. The distance should not change until you save a new ball position.
-6. Press BACK from the distance screen to return to the start screen.
-7. Close and reopen the app. The saved ball should still give a distance on hole 1.
+3. Set a simulator position near the hole 1 tee (41.2492834, -96.0099062), then press SELECT to open club selection.
+4. Choose a club with UP/DOWN and press SELECT.
+5. On Track Shot, wait for GPS READY, set the simulator position at the shot location, and press SELECT at impact.
+6. Move the simulator position to the ball, then press SELECT on Locate Ball.
+7. Confirm the distance screen shows distance to the green and the recorded shot distance. Press SELECT to go to the next hole.
+8. Close and reopen the app. The saved ball should still give a distance on hole 1.
 
 ## Known Limitations
 
 - Wind is shown as `-- mph` because the watch has no wind data.
-- The locate screen gives no message when there's no GPS fix.
-- Re-locating a ball is only possible from the start screen.
+- GPS coordinates and shot distance are not saved as a per-shot history.
+- Re-locating a ball is only possible by starting that hole's flow again.
 - Holes 6 to 18 have no data.
 - Only tested in the simulator so far.
 
@@ -89,8 +95,7 @@ Distances are straight-line estimates from mapped geometry. They are not the dai
 
 - Front and back yardages on the distance screen
 - Club recommendation based on distance
-- Club selection
-- Recording shots (club, start and end positions, distance)
+- Persisting a history of shots (club, start and end positions, distance)
 - Round summary
 
 ## Data Sources

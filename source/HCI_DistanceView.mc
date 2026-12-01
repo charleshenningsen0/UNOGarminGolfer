@@ -51,7 +51,8 @@ class HCI_DistanceView extends WatchUi.View {
         var yToPin = h * 36 / 100;
         var yMain  = h * 50 / 100;
         var yYards = h * 69 / 100;
-        var yWind  = h * 85 / 100;
+        var yShot  = h * 80 / 100;
+        var yWind  = h * 91 / 100;
 
         // HOLE label
         dc.setColor(MUTED, BG);
@@ -69,6 +70,10 @@ class HCI_DistanceView extends WatchUi.View {
         // Unit label
         dc.setColor(LIME, BG);
         dc.drawText(cx, yYards, Graphics.FONT_XTINY, app.unit.toUpper(),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        dc.setColor(MUTED, BG);
+        dc.drawText(cx, yShot, Graphics.FONT_XTINY, app.shotDistanceText(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         // Wind row
