@@ -29,7 +29,7 @@ class HCI_ChooseClubView extends WatchUi.View {
         dc.drawText(cx, h * 16 / 100, Graphics.FONT_XTINY, "CHOOSE CLUB",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        for (var i = 0; i < app.CLUBS.size(); i++) {
+        for (var i = 0; i < app.clubCount(); i++) {
             var y = startY + i * rowH;
             if (i == app.selectedClubIndex) {
                 dc.setColor(LIME, BG);
@@ -39,9 +39,9 @@ class HCI_ChooseClubView extends WatchUi.View {
                 dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
             }
 
-            dc.drawText(rowX + rowW * 10 / 100, y, Graphics.FONT_XTINY, app.CLUBS[i],
+            dc.drawText(rowX + rowW * 10 / 100, y, Graphics.FONT_XTINY, app.clubNameAt(i),
                 Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
-            dc.drawText(rowX + rowW * 90 / 100, y, Graphics.FONT_XTINY, app.CLUB_YARDS[i],
+            dc.drawText(rowX + rowW * 90 / 100, y, Graphics.FONT_XTINY, app.clubYardsAt(i),
                 Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
         }
     }
