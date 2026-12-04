@@ -52,7 +52,8 @@ class HCI_DistanceView extends WatchUi.View {
         var yMain  = h * 50 / 100;
         var yYards = h * 69 / 100;
         var yShot  = h * 80 / 100;
-        var yWind  = h * 91 / 100;
+        var yMotion = h * 86 / 100;
+        var yWind  = h * 93 / 100;
 
         // HOLE label
         dc.setColor(MUTED, BG);
@@ -74,6 +75,9 @@ class HCI_DistanceView extends WatchUi.View {
 
         dc.setColor(MUTED, BG);
         dc.drawText(cx, yShot, Graphics.FONT_XTINY, app.shotDistanceText(),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        dc.drawText(cx, yMotion, Graphics.FONT_XTINY, "RAISE-HOLD-LOWER OR SELECT: NEXT HOLE",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         // Wind row

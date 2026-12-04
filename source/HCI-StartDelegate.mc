@@ -9,7 +9,7 @@ class HCI_StartDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
+        getApp().advanceFlow();
         return true;
     }
 
@@ -31,7 +31,7 @@ class HCI_ChooseClubDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
+        getApp().advanceFlow();
         return true;
     }
 
@@ -44,6 +44,11 @@ class HCI_ChooseClubDelegate extends WatchUi.BehaviorDelegate {
         getApp().changeClub(-1);
         return true;
     }
+
+    function onBack() as Boolean {
+        getApp().returnToStart();
+        return true;
+    }
 }
 
 class HCI_TrackShotDelegate extends WatchUi.BehaviorDelegate {
@@ -53,9 +58,12 @@ class HCI_TrackShotDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        if (getApp().recordShot()) {
-            WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
-        }
+        getApp().advanceFlow();
+        return true;
+    }
+
+    function onBack() as Boolean {
+        getApp().returnToStart();
         return true;
     }
 }
@@ -68,11 +76,12 @@ class HCI_LocateDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        if (getApp().setBallHere()) {
-            // Replace the locate screen; BACK returns to the start screen.
-            WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
-        }
-        // With no GPS fix yet, stay on this screen and try again.
+        getApp().advanceFlow();
+        return true;
+    }
+
+    function onBack() as Boolean {
+        getApp().returnToStart();
         return true;
     }
 }
@@ -85,8 +94,12 @@ class HCI_DistanceDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        getApp().changeHole(1);
-        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        getApp().advanceFlow();
+        return true;
+    }
+
+    function onBack() as Boolean {
+        getApp().returnToStart();
         return true;
     }
 }

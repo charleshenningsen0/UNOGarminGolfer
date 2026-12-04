@@ -28,6 +28,10 @@ class HCI_ChooseClubView extends WatchUi.View {
         dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, h * 16 / 100, Graphics.FONT_XTINY, "CHOOSE CLUB",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, h * 25 / 100, Graphics.FONT_XTINY, "TILT LEFT OR RIGHT TO SCROLL",
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, h * 31 / 100, Graphics.FONT_XTINY, app.motionStatusText(),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         for (var i = 0; i < app.clubCount(); i++) {
             var y = startY + i * rowH;

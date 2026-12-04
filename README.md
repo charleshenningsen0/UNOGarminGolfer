@@ -7,10 +7,11 @@ Current target: **Forerunner 165 (fr165)**, Connect IQ API 5.2.0.
 ## Features
 
 - **Start screen:** shows the current hole, par, and yardage from the scorecard for holes 1 to 5. UP and DOWN change the hole.
-- **Choose club:** UP and DOWN select a club; SELECT continues to shot tracking.
-- **Track shot:** shows GPS readiness and the selected club. Press SELECT at impact to record the shot's GPS start position.
-- **Locate ball:** press SELECT at the ball to save its GPS position for that hole.
-- **Distance screen:** shows the yardage from the saved ball to the mapped green center, plus the recorded shot length. SELECT advances to the next hole; BACK returns to the current hole's start screen.
+- **Motion controls:** keep your wrist still briefly when the app opens to calibrate. On Choose Club, tilt left/right to scroll. On other screens, raise your arm and hold it for about 0.7 seconds, then make a quick downward movement to continue. Buttons remain available.
+- **Choose club:** tilt left/right or use UP/DOWN to select a club; the advance gesture or SELECT continues to shot tracking.
+- **Track shot:** shows GPS readiness and the selected club. Use the advance gesture or press SELECT at impact to record the shot's GPS start position.
+- **Locate ball:** use the advance gesture or press SELECT at the ball to save its GPS position for that hole.
+- **Distance screen:** shows the yardage from the saved ball to the mapped green center, plus the recorded shot length. The advance gesture or SELECT goes to the next hole; BACK returns to the current hole's start screen.
 - **Saved positions:** each hole's ball position is stored on the watch and kept after the app closes.
 
 ## Screen Flow
@@ -24,7 +25,7 @@ Start --SELECT--> Choose club --SELECT--> Track shot --SELECT at impact--> Locat
 | Button | Start | Choose club | Track shot | Locate ball | Distance |
 |---|---|---|---|---|---|
 | UP / DOWN | Change hole | Change club | - | - | - |
-| SELECT | Open club selection | Confirm club | Record shot GPS | Save ball GPS | Next hole |
+| SELECT | Open club selection | Continue | Record shot GPS | Save ball GPS | Next hole |
 | BACK | Exit app | Return to start | Return to start | Return to start | Return to start |
 
 ## Project Structure
@@ -83,9 +84,13 @@ Distances are straight-line estimates from mapped geometry. They are not the dai
 7. Confirm the distance screen shows distance to the green and the recorded shot distance. Press SELECT to go to the next hole.
 8. Close and reopen the app. The saved ball should still give a distance on hole 1.
 
+On a physical FR165, keep your wrist still in its normal lowered position for about one second after launching the app so motion controls can calibrate. On Choose Club, tilt left/right and return to neutral between tilts. On other screens, raise your arm, hold it up briefly, then lower it with a distinct quick movement. Keep using the buttons if motion input is unavailable or needs tuning.
+
 ## Known Limitations
 
 - Wind is shown as `-- mph` because the watch has no wind data.
+- Motion gestures require accelerometer samples and are intended to be tuned on a physical FR165; the simulator may not provide realistic wrist-motion data.
+- Motion calibration uses the first second of sensor samples after app startup. Keep your wrist still in its normal, lowered position during this brief calibration.
 - GPS coordinates and shot distance are not saved as a per-shot history.
 - Re-locating a ball is only possible by starting that hole's flow again.
 - Holes 6 to 18 have no data.

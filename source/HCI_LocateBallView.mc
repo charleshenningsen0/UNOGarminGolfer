@@ -47,10 +47,9 @@ class HCI_LocateBallView extends WatchUi.View {
         dc.drawText(cx, cy + h * 9 / 100, Graphics.FONT_XTINY, "BALL",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        // Show when a GPS fix is needed before saving the ball location.
         dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
         var gpsPrompt = "WAITING FOR GPS";
-        if (getApp().gpsLat != null) { gpsPrompt = "Press SELECT at ball"; }
+        if (getApp().gpsLat != null) { gpsPrompt = "SELECT AT BALL OR RAISE-HOLD-LOWER"; }
         dc.drawText(cx, h * 80 / 100, Graphics.FONT_XTINY, gpsPrompt,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }

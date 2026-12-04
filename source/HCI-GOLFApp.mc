@@ -1,6 +1,7 @@
 import Toybox.Application;
 import Toybox.Lang;
 import Toybox.Position;
+import Toybox.Sensor;
 import Toybox.Timer;
 import Toybox.WatchUi;
 
@@ -35,6 +36,22 @@ class HCI_GOLFApp extends Application.AppBase {
     var radius = 200.0;
     var unit   = "yards";
     var timer  = null;
+    var motionMode = "start";
+    var motionCalibrated = false;
+    var motionCalibrationCount = 0;
+    var motionPitchTotal = 0.0;
+    var motionRollTotal = 0.0;
+    var motionPitchBaseline = null;
+    var motionRollBaseline = null;
+    var motionClubTilt = 0;
+    var motionArmHoldStart = null;
+    var motionArmPeak = 0.0;
+    var motionArmReady = false;
+    var motionArmDropStart = null;
+    var motionArmDropOrigin = 0.0;
+    var motionMustReturnToNeutral = false;
+    var motionCooldownUntil = 0;
+    var motionLastSampleTime = 0;
 
     function initialize() {
         AppBase.initialize();
@@ -43,6 +60,16 @@ class HCI_GOLFApp extends Application.AppBase {
     // onStart() is called on application start up
     function onStart(state as Dictionary?) as Void {
         Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
+        Sensor.registerSensorDataListener(method(:onSensorData), {
+            :period => 0.25,
+            :accelerometer => {
+                :enabled => true,
+                :sampleRate => 25,
+                :includePitch => true,
+                :includeRoll => true,
+                :includeTimestamps => true
+            }
+        });
         timer = new Timer.Timer();
         timer.start(method(:pollPosition), 1000, true);
     }
@@ -51,13 +78,162 @@ class HCI_GOLFApp extends Application.AppBase {
     function onStop(state as Dictionary?) as Void {
         if (timer != null) { timer.stop(); }
         Position.enableLocationEvents(Position.LOCATION_DISABLE, null);
+        Sensor.unregisterSensorDataListener();
     }
 
     // The app opens on the start hole screen
     function getInitialView() as [Views] or [Views, InputDelegates] {
         loadBalls();
         loadHole();
+        motionMode = "start";
         return [ new HCI_StartHoleView(), new HCI_StartDelegate() ];
+    }
+
+    function setMotionMode(mode as String) as Void {
+        motionMode = mode;
+        motionArmHoldStart = null;
+        motionArmPeak = 0.0;
+        motionArmReady = false;
+        motionArmDropStart = null;
+        motionArmDropOrigin = 0.0;
+        motionMustReturnToNeutral = false;
+        motionClubTilt = 0;
+    }
+
+    function motionStatusText() as String {
+        if (!motionCalibrated) { return "CALIBRATING - HOLD STILL"; }
+        return "RAISE, HOLD, LOWER TO ADVANCE";
+    }
+
+    function advanceFlow() as Void {
+        if (motionMode == "start") {
+            setMotionMode("clubs");
+            WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
+        } else if (motionMode == "clubs") {
+            setMotionMode("track");
+            WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (motionMode == "track") {
+            if (recordShot()) {
+                setMotionMode("locate");
+                WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
+            }
+        } else if (motionMode == "locate") {
+            if (setBallHere()) {
+                setMotionMode("distance");
+                WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+            }
+        } else if (motionMode == "distance") {
+            setMotionMode("start");
+            changeHole(1);
+            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        }
+    }
+
+    function returnToStart() as Void {
+        setMotionMode("start");
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+
+    function onSensorData(data as Sensor.SensorData) as Void {
+        var accel = data.accelerometerData;
+        if (accel == null || accel.pitch == null || accel.roll == null) { return; }
+
+        var pitches = accel.pitch;
+        var rolls = accel.roll;
+        var count = pitches.size();
+        if (rolls.size() < count) { count = rolls.size(); }
+        var timestamps = accel.timestamp;
+
+        for (var i = 0; i < count; i++) {
+            var pitch = pitches[i];
+            var roll = rolls[i];
+            if (pitch == null || roll == null) { continue; }
+
+            var sampleTime = motionLastSampleTime + 40;
+            if (timestamps != null && timestamps.size() > i) {
+                sampleTime = timestamps[i];
+            }
+            motionLastSampleTime = sampleTime;
+
+            if (!motionCalibrated) {
+                motionPitchTotal += pitch;
+                motionRollTotal += roll;
+                motionCalibrationCount++;
+                if (motionCalibrationCount >= 25) {
+                    motionPitchBaseline = motionPitchTotal / motionCalibrationCount;
+                    motionRollBaseline = motionRollTotal / motionCalibrationCount;
+                    motionCalibrated = true;
+                    WatchUi.requestUpdate();
+                }
+                continue;
+            }
+
+            processMotionSample(pitch, roll, sampleTime);
+        }
+    }
+
+    function processMotionSample(pitch as Float, roll as Float, sampleTime as Number) as Void {
+        var pitchDelta = pitch - motionPitchBaseline;
+        if (pitchDelta < 0) { pitchDelta = -pitchDelta; }
+        var rollDelta = roll - motionRollBaseline;
+
+        if (motionMustReturnToNeutral) {
+            if (sampleTime >= motionCooldownUntil && pitchDelta < 15.0) {
+                motionMustReturnToNeutral = false;
+                motionArmHoldStart = null;
+                motionArmPeak = 0.0;
+                motionArmReady = false;
+                motionArmDropStart = null;
+            }
+            return;
+        }
+
+        if (motionMode == "clubs") {
+            if (motionClubTilt == 0) {
+                if (rollDelta >= 25.0) {
+                    motionClubTilt = 1;
+                    changeClub(1);
+                } else if (rollDelta <= -25.0) {
+                    motionClubTilt = -1;
+                    changeClub(-1);
+                }
+            } else if (rollDelta < 12.0 && rollDelta > -12.0) {
+                motionClubTilt = 0;
+            }
+            return;
+        }
+
+        if (pitchDelta >= 35.0) {
+            if (motionArmHoldStart == null) {
+                motionArmHoldStart = sampleTime;
+                motionArmPeak = pitchDelta;
+                motionArmReady = false;
+            } else {
+                if (pitchDelta > motionArmPeak) { motionArmPeak = pitchDelta; }
+                if (sampleTime - motionArmHoldStart >= 700) { motionArmReady = true; }
+            }
+        } else if (pitchDelta < 20.0 && !motionArmReady) {
+            motionArmHoldStart = null;
+            motionArmPeak = 0.0;
+        }
+
+        if (motionArmReady && pitchDelta <= motionArmPeak - 5.0) {
+            if (motionArmDropStart == null) {
+                motionArmDropStart = sampleTime;
+                motionArmDropOrigin = motionArmPeak;
+            } else if (sampleTime - motionArmDropStart > 450) {
+                motionArmHoldStart = null;
+                motionArmPeak = 0.0;
+                motionArmReady = false;
+                motionArmDropStart = null;
+            } else if (motionArmDropOrigin - pitchDelta >= 25.0) {
+                advanceFlow();
+                motionMustReturnToNeutral = true;
+                motionCooldownUntil = sampleTime + 1000;
+            }
+        } else {
+            motionArmDropStart = null;
+        }
     }
 
     // ---------------- storage ----------------
