@@ -61,7 +61,7 @@ class HCI_GOLFApp extends Application.AppBase {
     function onStart(state as Dictionary?) as Void {
         Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
         Sensor.registerSensorDataListener(method(:onSensorData), {
-            :period => 0.25,
+            :period => 1,
             :accelerometer => {
                 :enabled => true,
                 :sampleRate => 25,
@@ -87,51 +87,6 @@ class HCI_GOLFApp extends Application.AppBase {
         loadHole();
         motionMode = "start";
         return [ new HCI_StartHoleView(), new HCI_StartDelegate() ];
-    }
-
-    function setMotionMode(mode as String) as Void {
-        motionMode = mode;
-        motionArmHoldStart = null;
-        motionArmPeak = 0.0;
-        motionArmReady = false;
-        motionArmDropStart = null;
-        motionArmDropOrigin = 0.0;
-        motionMustReturnToNeutral = false;
-        motionClubTilt = 0;
-    }
-
-    function motionStatusText() as String {
-        if (!motionCalibrated) { return "CALIBRATING - HOLD STILL"; }
-        return "RAISE, HOLD, LOWER TO ADVANCE";
-    }
-
-    function advanceFlow() as Void {
-        if (motionMode == "start") {
-            setMotionMode("clubs");
-            WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
-        } else if (motionMode == "clubs") {
-            setMotionMode("track");
-            WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
-        } else if (motionMode == "track") {
-            if (recordShot()) {
-                setMotionMode("locate");
-                WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
-            }
-        } else if (motionMode == "locate") {
-            if (setBallHere()) {
-                setMotionMode("distance");
-                WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
-            }
-        } else if (motionMode == "distance") {
-            setMotionMode("start");
-            changeHole(1);
-            WatchUi.popView(WatchUi.SLIDE_RIGHT);
-        }
-    }
-
-    function returnToStart() as Void {
-        setMotionMode("start");
-        WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 
     function onSensorData(data as Sensor.SensorData) as Void {
@@ -227,13 +182,56 @@ class HCI_GOLFApp extends Application.AppBase {
                 motionArmReady = false;
                 motionArmDropStart = null;
             } else if (motionArmDropOrigin - pitchDelta >= 25.0) {
-                advanceFlow();
+                advanceMotionFlow();
                 motionMustReturnToNeutral = true;
                 motionCooldownUntil = sampleTime + 1000;
             }
         } else {
             motionArmDropStart = null;
         }
+    }
+
+    function advanceMotionFlow() as Void {
+        if (motionMode == "start") {
+            setMotionMode("clubs");
+            WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
+        } else if (motionMode == "clubs") {
+            setMotionMode("track");
+            WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (motionMode == "track") {
+            if (!recordShot()) { return; }
+            setMotionMode("locate");
+            WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (motionMode == "locate") {
+            if (!setBallHere()) { return; }
+            setMotionMode("distance");
+            WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (motionMode == "distance") {
+            setMotionMode("start");
+            changeHole(1);
+            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        }
+    }
+
+    function setMotionMode(mode as String) as Void {
+        motionMode = mode;
+        motionArmHoldStart = null;
+        motionArmPeak = 0.0;
+        motionArmReady = false;
+        motionArmDropStart = null;
+        motionArmDropOrigin = 0.0;
+        motionMustReturnToNeutral = false;
+        motionClubTilt = 0;
+    }
+
+    function motionStatusText() as String {
+        if (!motionCalibrated) { return "CALIBRATING - HOLD STILL"; }
+        return "RAISE, HOLD, LOWER TO ADVANCE";
+    }
+
+    function returnToStart() as Void {
+        setMotionMode("start");
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 
     // ---------------- storage ----------------
