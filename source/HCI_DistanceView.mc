@@ -26,12 +26,15 @@ class HCI_DistanceView extends WatchUi.View {
         var h = dc.getHeight();
         var cx = w / 2;
 
-        var hole = app.hole.toString();
+        var freePlay = app.isFreePlay();
+        var header = freePlay ? "FREE PLAY" : "HOLE " + app.hole.toString();
         var yards = "--";
         var wind  = "-- mph";   // no wind source on the watch yet
 
-        // Distance to the mapped green center, rounded to whole yards
-        if (r != null) {
+        if (freePlay) {
+            yards = app.shotYardsValueText();
+        } else if (r != null) {
+            // Distance to the mapped green center, rounded to whole yards
             var g = r["green"] as Dictionary?;
             if (g != null) {
                 var c = g["center"] as Float?;
@@ -57,7 +60,7 @@ class HCI_DistanceView extends WatchUi.View {
 
         // HOLE label
         dc.setColor(MUTED, BG);
-        dc.drawText(cx, yHole, Graphics.FONT_XTINY, "HOLE " + hole,
+        dc.drawText(cx, yHole, Graphics.FONT_XTINY, header,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         // Flag on grass
@@ -77,22 +80,27 @@ class HCI_DistanceView extends WatchUi.View {
         dc.drawText(cx, yShot, Graphics.FONT_XTINY, app.shotDistanceText(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        dc.drawText(cx, yMotion, Graphics.FONT_XTINY, "RAISE-HOLD-LOWER OR SELECT: NEXT HOLE",
+        var nextPrompt = freePlay ? "RAISE-HOLD-LOWER OR SELECT: NEXT CLUB" : "RAISE-HOLD-LOWER OR SELECT: NEXT HOLE";
+        dc.drawText(cx, yMotion, Graphics.FONT_XTINY, nextPrompt,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        // Wind row
-        var iconS = h * 9 / 100;
-        var iconX = cx - iconS - 6;
-        var iconY = yWind - iconS / 2;
-        drawWindIcon(dc, iconX, iconY, iconS);
-
         dc.setColor(MUTED, BG);
-        dc.drawText(iconX + iconS + 6, yWind, Graphics.FONT_XTINY, wind,
-            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        if (freePlay) {
+            dc.drawText(cx, yWind, Graphics.FONT_XTINY, "REPEAT SHOT",
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        } else {
+            // Wind row
+            var iconS = h * 9 / 100;
+            var iconX = cx - iconS - 6;
+            var iconY = yWind - iconS / 2;
+            drawWindIcon(dc, iconX, iconY, iconS);
+            dc.drawText(iconX + iconS + 6, yWind, Graphics.FONT_XTINY, wind,
+                Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
 
         // TO PIN label, drawn last so nothing covers it
         dc.setColor(MUTED, BG);
-        dc.drawText(cx, yToPin, Graphics.FONT_XTINY, "TO PIN",
+        dc.drawText(cx, yToPin, Graphics.FONT_XTINY, freePlay ? "SHOT DISTANCE" : "TO PIN",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         // Debug: categories the watch reads from the loaded hole file

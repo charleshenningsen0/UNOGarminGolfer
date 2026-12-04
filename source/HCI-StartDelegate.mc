@@ -22,6 +22,33 @@ class HCI_StartDelegate extends WatchUi.BehaviorDelegate {
         getApp().changeHole(-1);
         return true;
     }
+
+    function onBack() as Boolean {
+        getApp().returnToModeSelect();
+        return true;
+    }
+}
+
+class HCI_ModeSelectDelegate extends WatchUi.BehaviorDelegate {
+
+    function initialize() {
+        BehaviorDelegate.initialize();
+    }
+
+    function onSelect() as Boolean {
+        getApp().startSelectedMode();
+        return true;
+    }
+
+    function onNextPage() as Boolean {
+        getApp().changeModeSelection(1);
+        return true;
+    }
+
+    function onPreviousPage() as Boolean {
+        getApp().changeModeSelection(-1);
+        return true;
+    }
 }
 
 class HCI_ChooseClubDelegate extends WatchUi.BehaviorDelegate {

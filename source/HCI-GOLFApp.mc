@@ -18,6 +18,8 @@ class HCI_GOLFApp extends Application.AppBase {
     const CLUB_YARDS = ["245 yd", "220 yd", "178 yd", "154 yd", "95 yd"];
 
     var hole     = 1;
+    var gameMode = "mode";
+    var selectedModeIndex = 0;
     var selectedClubIndex = 3;
     var model    = null;    // current hole's JSON dictionary
     var lengthYd = null;    // mapped tee-to-green estimate, in yards
@@ -61,7 +63,7 @@ class HCI_GOLFApp extends Application.AppBase {
     function onStart(state as Dictionary?) as Void {
         Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
         Sensor.registerSensorDataListener(method(:onSensorData), {
-            :period => 0.25,
+            :period => 1,
             :accelerometer => {
                 :enabled => true,
                 :sampleRate => 25,
@@ -84,9 +86,8 @@ class HCI_GOLFApp extends Application.AppBase {
     // The app opens on the start hole screen
     function getInitialView() as [Views] or [Views, InputDelegates] {
         loadBalls();
-        loadHole();
-        motionMode = "start";
-        return [ new HCI_StartHoleView(), new HCI_StartDelegate() ];
+        motionMode = "mode";
+        return [ new HCI_ModeSelectView(), new HCI_ModeSelectDelegate() ];
     }
 
     function setMotionMode(mode as String) as Void {
@@ -123,15 +124,64 @@ class HCI_GOLFApp extends Application.AppBase {
                 WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
             }
         } else if (motionMode == "distance") {
-            setMotionMode("start");
-            changeHole(1);
-            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+            if (gameMode == "freeplay") {
+                shotStartLat = null;
+                shotStartLon = null;
+                shotYards = null;
+                setMotionMode("clubs");
+                WatchUi.switchToView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_RIGHT);
+            } else {
+                setMotionMode("start");
+                changeHole(1);
+                WatchUi.popView(WatchUi.SLIDE_RIGHT);
+            }
         }
     }
 
     function returnToStart() as Void {
-        setMotionMode("start");
+        if (gameMode == "freeplay") {
+            setMotionMode("mode");
+        } else {
+            setMotionMode("start");
+        }
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+
+    function returnToModeSelect() as Void {
+        gameMode = "mode";
+        setMotionMode("mode");
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+
+    function changeModeSelection(step as Number) as Void {
+        selectedModeIndex = (selectedModeIndex + step + 2) % 2;
+        WatchUi.requestUpdate();
+    }
+
+    function startSelectedMode() as Void {
+        if (selectedModeIndex == 0) {
+            gameMode = "elmwood";
+            loadHole();
+            setMotionMode("start");
+            WatchUi.pushView(new HCI_StartHoleView(), new HCI_StartDelegate(), WatchUi.SLIDE_UP);
+        } else {
+            gameMode = "freeplay";
+            result = null;
+            shotStartLat = null;
+            shotStartLon = null;
+            shotYards = null;
+            setMotionMode("clubs");
+            WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
+        }
+    }
+
+    function isFreePlay() as Boolean {
+        return gameMode == "freeplay";
+    }
+
+    function modeNameAt(index as Number) as String {
+        if (index == 0) { return "ELMWOOD COURSE"; }
+        return "FREE PLAY";
     }
 
     function onSensorData(data as Sensor.SensorData) as Void {
@@ -252,16 +302,20 @@ class HCI_GOLFApp extends Application.AppBase {
     // Returns false if there is no GPS fix yet.
     function setBallHere() as Boolean {
         if (gpsLat == null || gpsLon == null) { return false; }
-        var idx = hole - 1;
-        balls[idx] = [gpsLat, gpsLon];
-        Application.Storage.setValue("ball" + hole.toString(), balls[idx]);
         if (shotStartLat != null && shotStartLon != null) {
             var meters = GolfGeo.haversine(shotStartLat, shotStartLon, gpsLat, gpsLon);
             shotYards = (meters / 0.9144 + 0.5).toNumber();
         } else {
             shotYards = null;
         }
-        recompute();
+        if (gameMode == "freeplay") {
+            result = null;
+        } else {
+            var idx = hole - 1;
+            balls[idx] = [gpsLat, gpsLon];
+            Application.Storage.setValue("ball" + hole.toString(), balls[idx]);
+            recompute();
+        }
         return true;
     }
 
@@ -299,6 +353,11 @@ class HCI_GOLFApp extends Application.AppBase {
     function shotDistanceText() as String {
         if (shotYards == null) { return "SHOT -- YD"; }
         return "SHOT " + shotYards.toString() + " YD";
+    }
+
+    function shotYardsValueText() as String {
+        if (shotYards == null) { return "--"; }
+        return shotYards.toString();
     }
 
     // Removes this hole's saved ball position (useful for testing).

@@ -1,32 +1,38 @@
 # HCI-GOLF
 
-A golf assistant for Garmin watches. It shows the distance from your saved ball position to the green on the current hole, using mapped course data for Elmwood Park Golf Course.
+A golf assistant for Garmin watches. Choose an Elmwood Park hole-by-hole round or free play, where each shot's GPS distance is measured without requiring course data.
 
 Current target: **Forerunner 165 (fr165)**, Connect IQ API 5.2.0.
 
 ## Features
 
-- **Start screen:** shows the current hole, par, and yardage from the scorecard for holes 1 to 5. UP and DOWN change the hole.
+- **Mode selection:** choose Elmwood Park or Free Play with UP/DOWN and SELECT.
+- **Start screen:** in Elmwood mode, shows the current hole, par, and yardage from the scorecard for holes 1 to 5. UP and DOWN change the hole.
 - **Motion controls:** keep your wrist still briefly when the app opens to calibrate. On Choose Club, tilt left/right to scroll. On other screens, raise your arm and hold it for about 0.7 seconds, then make a quick downward movement to continue. Buttons remain available.
 - **Choose club:** tilt left/right or use UP/DOWN to select a club; the advance gesture or SELECT continues to shot tracking.
 - **Track shot:** shows GPS readiness and the selected club. Use the advance gesture or press SELECT at impact to record the shot's GPS start position.
-- **Locate ball:** use the advance gesture or press SELECT at the ball to save its GPS position for that hole.
-- **Distance screen:** shows the yardage from the saved ball to the mapped green center, plus the recorded shot length. The advance gesture or SELECT goes to the next hole; BACK returns to the current hole's start screen.
+- **Locate ball:** use the advance gesture or press SELECT at the ball to save its GPS position. Elmwood mode saves it for the current hole; Free Play uses it to calculate the shot distance without changing course data.
+- **Distance screen:** Elmwood mode shows the yardage from the saved ball to the mapped green center and the recorded shot length. Free Play shows the measured shot distance. The advance gesture or SELECT goes to the next hole or club selection, respectively.
 - **Saved positions:** each hole's ball position is stored on the watch and kept after the app closes.
 
 ## Screen Flow
 
 ```
-Start --SELECT--> Choose club --SELECT--> Track shot --SELECT at impact--> Locate ball --SELECT--> Distance
-  ^                                                                                              |
-  +-------------------------------------- SELECT: next hole -------------------------------------+
+Mode selection --Elmwood--> Hole start --SELECT--> Choose club --SELECT--> Track shot
+                         |                                                  --SELECT at impact--> Locate ball
+                         |                                                                       --SELECT--> Distance
+                         |                                                                       --SELECT: next hole--> Hole start
+                         |
+                         +--Free Play--> Choose club --SELECT--> Track shot --> Locate ball --> Distance
+                                                                                  ^              |
+                                                                                  +--repeat shot-+
 ```
 
-| Button | Start | Choose club | Track shot | Locate ball | Distance |
-|---|---|---|---|---|---|
-| UP / DOWN | Change hole | Change club | - | - | - |
-| SELECT | Open club selection | Continue | Record shot GPS | Save ball GPS | Next hole |
-| BACK | Exit app | Return to start | Return to start | Return to start | Return to start |
+| Button | Mode selection | Hole start | Choose club | Track shot | Locate ball | Distance |
+|---|---|---|---|---|---|---|
+| UP / DOWN | Choose mode | Change hole | Change club | - | - | - |
+| SELECT | Start selected mode | Open club selection | Continue | Record shot GPS | Save ball GPS | Next hole or club |
+| BACK | Exit app | Return to mode selection | Return to previous screen | Return to mode or hole start | Return to mode or hole start | Return to mode or hole start |
 
 ## Project Structure
 
@@ -46,6 +52,7 @@ HCI-GOLF/
 └── source/
     ├── HCI-GOLFApp.mc        App class: GPS, holes, saved balls, scorecard data
     ├── HCI-StartDelegate.mc   Button handling for the start, locate, and distance screens
+    ├── HCI_ModeSelectView.mc Mode selection screen
     ├── HCI_StartHoleView.mc  Start screen
     ├── HCI_ChooseClubView.mc Club selection screen
     ├── HCI_TrackShotView.mc  Shot tracking screen
@@ -76,13 +83,12 @@ Distances are straight-line estimates from mapped geometry. They are not the dai
 ## Testing in the Simulator
 
 1. Build and run the `HCI-GOLF` target on fr165.
-2. Start screen: confirm `HOLE 1` and the par and yardage line appear. Press UP and DOWN to change holes, and check that they wrap from 5 to 1.
-3. Set a simulator position near the hole 1 tee (41.2492834, -96.0099062), then press SELECT to open club selection.
-4. Choose a club with UP/DOWN and press SELECT.
-5. On Track Shot, wait for GPS READY, set the simulator position at the shot location, and press SELECT at impact.
-6. Move the simulator position to the ball, then press SELECT on Locate Ball.
-7. Confirm the distance screen shows distance to the green and the recorded shot distance. Press SELECT to go to the next hole.
-8. Close and reopen the app. The saved ball should still give a distance on hole 1.
+2. On mode selection, use UP/DOWN to choose Elmwood Course or Free Play, then SELECT.
+3. In Elmwood mode, confirm `HOLE 1` and its par/yardage appear. UP/DOWN changes holes; SELECT opens club selection.
+4. In either mode, choose a club with UP/DOWN and press SELECT. Wait for GPS READY on Track Shot, then press SELECT at the shot location.
+5. Move the simulator position to the ball and press SELECT on Locate Ball.
+6. Elmwood mode shows distance to the mapped green and the shot length; SELECT advances to the next hole.
+7. Free Play shows the measured shot length; SELECT returns to club selection for another shot. Verify repeating this does not change saved Elmwood ball positions.
 
 On a physical FR165, keep your wrist still in its normal lowered position for about one second after launching the app so motion controls can calibrate. On Choose Club, tilt left/right and return to neutral between tilts. On other screens, raise your arm, hold it up briefly, then lower it with a distinct quick movement. Keep using the buttons if motion input is unavailable or needs tuning.
 
