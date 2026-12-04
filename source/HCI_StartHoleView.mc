@@ -78,7 +78,7 @@ class HCI_StartHoleView extends WatchUi.View {
         dc.setPenWidth(1);
 
         dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 94 / 100, Graphics.FONT_XTINY, getApp().motionStatusText(),
+        dc.drawText(cx, h * 89 / 100, Graphics.FONT_XTINY, getApp().motionStatusText(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }

@@ -9,7 +9,8 @@ class HCI_StartDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        getApp().advanceFlow();
+        getApp().setMotionMode("clubs");
+        WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
         return true;
     }
 
@@ -58,7 +59,8 @@ class HCI_ChooseClubDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        getApp().advanceFlow();
+        getApp().setMotionMode("track");
+        WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
         return true;
     }
 
@@ -85,7 +87,10 @@ class HCI_TrackShotDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        getApp().advanceFlow();
+        if (getApp().recordShot()) {
+            getApp().setMotionMode("locate");
+            WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
+        }
         return true;
     }
 
@@ -103,7 +108,10 @@ class HCI_LocateDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        getApp().advanceFlow();
+        if (getApp().setBallHere()) {
+            getApp().setMotionMode("distance");
+            WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+        }
         return true;
     }
 
@@ -121,7 +129,15 @@ class HCI_DistanceDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        getApp().advanceFlow();
+        if (getApp().isFreePlay()) {
+            getApp().resetFreePlayShot();
+            getApp().setMotionMode("clubs");
+            WatchUi.switchToView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_RIGHT);
+        } else {
+            getApp().changeHole(1);
+            getApp().setMotionMode("start");
+            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        }
         return true;
     }
 

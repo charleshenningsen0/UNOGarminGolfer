@@ -106,38 +106,6 @@ class HCI_GOLFApp extends Application.AppBase {
         return "RAISE, HOLD, LOWER TO ADVANCE";
     }
 
-    function advanceFlow() as Void {
-        if (motionMode == "start") {
-            setMotionMode("clubs");
-            WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
-        } else if (motionMode == "clubs") {
-            setMotionMode("track");
-            WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
-        } else if (motionMode == "track") {
-            if (recordShot()) {
-                setMotionMode("locate");
-                WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
-            }
-        } else if (motionMode == "locate") {
-            if (setBallHere()) {
-                setMotionMode("distance");
-                WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
-            }
-        } else if (motionMode == "distance") {
-            if (gameMode == "freeplay") {
-                shotStartLat = null;
-                shotStartLon = null;
-                shotYards = null;
-                setMotionMode("clubs");
-                WatchUi.switchToView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_RIGHT);
-            } else {
-                setMotionMode("start");
-                changeHole(1);
-                WatchUi.popView(WatchUi.SLIDE_RIGHT);
-            }
-        }
-    }
-
     function returnToStart() as Void {
         if (gameMode == "freeplay") {
             setMotionMode("mode");
@@ -166,10 +134,7 @@ class HCI_GOLFApp extends Application.AppBase {
             WatchUi.pushView(new HCI_StartHoleView(), new HCI_StartDelegate(), WatchUi.SLIDE_UP);
         } else {
             gameMode = "freeplay";
-            result = null;
-            shotStartLat = null;
-            shotStartLon = null;
-            shotYards = null;
+            resetFreePlayShot();
             setMotionMode("clubs");
             WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
         }
@@ -177,6 +142,13 @@ class HCI_GOLFApp extends Application.AppBase {
 
     function isFreePlay() as Boolean {
         return gameMode == "freeplay";
+    }
+
+    function resetFreePlayShot() as Void {
+        result = null;
+        shotStartLat = null;
+        shotStartLon = null;
+        shotYards = null;
     }
 
     function modeNameAt(index as Number) as String {
@@ -277,12 +249,42 @@ class HCI_GOLFApp extends Application.AppBase {
                 motionArmReady = false;
                 motionArmDropStart = null;
             } else if (motionArmDropOrigin - pitchDelta >= 25.0) {
-                advanceFlow();
+                advanceMotionFlow();
                 motionMustReturnToNeutral = true;
                 motionCooldownUntil = sampleTime + 1000;
             }
         } else {
             motionArmDropStart = null;
+        }
+    }
+
+    function advanceMotionFlow() as Void {
+        if (motionMode == "mode") {
+            startSelectedMode();
+        } else if (motionMode == "start") {
+            setMotionMode("clubs");
+            WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
+        } else if (motionMode == "clubs") {
+            setMotionMode("track");
+            WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (motionMode == "track") {
+            if (!recordShot()) { return; }
+            setMotionMode("locate");
+            WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (motionMode == "locate") {
+            if (!setBallHere()) { return; }
+            setMotionMode("distance");
+            WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (motionMode == "distance") {
+            if (gameMode == "freeplay") {
+                resetFreePlayShot();
+                setMotionMode("clubs");
+                WatchUi.switchToView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_RIGHT);
+            } else {
+                setMotionMode("start");
+                changeHole(1);
+                WatchUi.popView(WatchUi.SLIDE_RIGHT);
+            }
         }
     }
 
