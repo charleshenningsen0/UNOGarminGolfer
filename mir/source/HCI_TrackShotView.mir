@@ -1,0 +1,356 @@
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Graphics,1,14,22]; ]
+import Toybox.Graphics;
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [WatchUi,2,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 4; @symbol_classdef = [HCI_TrackShotView,4,6,23]; @symbol_extends<0> = [WatchUi,4,32,39]; @symbol_extends<1> = [View,4,40,44]; ]
+class HCI_TrackShotView extends WatchUi.View {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 6; @position = 10; @symbol_constdef = [BG,6,10,12]; ]
+    const BG = 0x0B0C0A;
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 7; @position = 10; @symbol_constdef = [LIME,7,10,14]; ]
+    const LIME = 0xCCFF66;
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 8; @position = 10; @symbol_constdef = [HALO,8,10,14]; ]
+    const HALO = 0x1F2A10;
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 9; @position = 10; @symbol_constdef = [MUTED,9,10,15]; ]
+    const MUTED = 0x8A8C86;
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 11; @symbol_functiondef = [initialize,11,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_11_26_13_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 12 8 ]
+        symbol [ View %tmp.2 12 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 12 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_11_26_13_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 15; @symbol_functiondef = [onUpdate,15,13,21]; @symbol_param<0> = [dc,15,22,24]; @symbol_param<0>_type<0> = [Dc,15,28,30]; ]
+    function onUpdate(dc as Dc) as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 16 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 16 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 16 16 18 ];
+        symbol [ getWidth %tmp.2 16 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 16 12 13 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 17 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 17 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 17 16 18 ];
+        symbol [ getHeight %tmp.5 17 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 17 12 13 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 18 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop" ]
+        %cx.3 = local;
+        symbol [ cx %cx.3 18 12 14 ];
+        %tmp.7 = lgetv %w.1;
+        symbol [ w %tmp.7 18 17 18 ];
+        %tmp.8 = 2;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        lputv %cx.3 %tmp.9;
+        symbol [ cx %cx.3 18 12 14 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 19 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop" ]
+        %cy.4 = local;
+        symbol [ cy %cy.4 19 12 14 ];
+        %tmp.10 = lgetv %h.2;
+        symbol [ h %tmp.10 19 17 18 ];
+        %tmp.11 = 51;
+        %tmp.12 = mul %tmp.10 %tmp.11;
+        %tmp.13 = 100;
+        %tmp.14 = div %tmp.12 %tmp.13;
+        lputv %cy.4 %tmp.14;
+        symbol [ cy %cy.4 19 12 14 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 20 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop" ]
+        %outerR.5 = local;
+        symbol [ outerR %outerR.5 20 12 18 ];
+        %tmp.15 = lgetv %h.2;
+        symbol [ h %tmp.15 20 21 22 ];
+        %tmp.16 = 21;
+        %tmp.17 = mul %tmp.15 %tmp.16;
+        %tmp.18 = 100;
+        %tmp.19 = div %tmp.17 %tmp.18;
+        lputv %outerR.5 %tmp.19;
+        symbol [ outerR %outerR.5 20 12 18 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 21 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop" ]
+        %innerR.6 = local;
+        symbol [ innerR %innerR.6 21 12 18 ];
+        %tmp.20 = lgetv %h.2;
+        symbol [ h %tmp.20 21 21 22 ];
+        %tmp.21 = 17;
+        %tmp.22 = mul %tmp.20 %tmp.21;
+        %tmp.23 = 100;
+        %tmp.24 = div %tmp.22 %tmp.23;
+        lputv %innerR.6 %tmp.24;
+        symbol [ innerR %innerR.6 21 12 18 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 23 8 ]
+        %tmp.25 = lgetv %dc;
+        symbol [ dc %tmp.25 23 8 10 ];
+        symbol [ setColor %tmp.26 23 11 19 ];
+        %tmp.26 = getv function %tmp.25 :setColor;
+        symbol [ BG %tmp.28 23 20 22 ];
+        %tmp.28 = getv ? :BG;
+        symbol [ BG %tmp.30 23 24 26 ];
+        %tmp.30 = getv ? :BG;
+        invoke %tmp.25 %tmp.26(%tmp.28, %tmp.30);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 24 8 ]
+        %tmp.31 = lgetv %dc;
+        symbol [ dc %tmp.31 24 8 10 ];
+        symbol [ clear %tmp.32 24 11 16 ];
+        %tmp.32 = getv function %tmp.31 :clear;
+        invoke %tmp.31 %tmp.32();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 26 8 ]
+        %tmp.33 = lgetv %dc;
+        symbol [ dc %tmp.33 26 8 10 ];
+        symbol [ setColor %tmp.34 26 11 19 ];
+        %tmp.34 = getv function %tmp.33 :setColor;
+        symbol [ MUTED %tmp.36 26 20 25 ];
+        %tmp.36 = getv ? :MUTED;
+        symbol [ Graphics %tmp.37 26 27 35 ];
+        %tmp.37 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.38 26 36 53 ];
+        %tmp.38 = getv %tmp.37 :COLOR_TRANSPARENT;
+        invoke %tmp.33 %tmp.34(%tmp.36, %tmp.38);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 27 8 ]
+        %tmp.39 = lgetv %dc;
+        symbol [ dc %tmp.39 27 8 10 ];
+        symbol [ drawText %tmp.40 27 11 19 ];
+        %tmp.40 = getv function %tmp.39 :drawText;
+        %tmp.41 = lgetv %cx.3;
+        symbol [ cx %tmp.41 27 20 22 ];
+        %tmp.42 = lgetv %h.2;
+        symbol [ h %tmp.42 27 24 25 ];
+        %tmp.43 = 17;
+        %tmp.44 = mul %tmp.42 %tmp.43;
+        %tmp.45 = 100;
+        %tmp.46 = div %tmp.44 %tmp.45;
+        symbol [ Graphics %tmp.47 27 38 46 ];
+        %tmp.47 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.48 27 47 57 ];
+        %tmp.48 = getv %tmp.47 :FONT_XTINY;
+        %tmp.49 = self;
+        symbol [ getApp %tmp.50 27 59 65 ];
+        %tmp.50 = getv function %tmp.49 :getApp;
+        %tmp.51 = invoke %tmp.49 %tmp.50();
+        symbol [ selectedClubName %tmp.52 27 68 84 ];
+        %tmp.52 = getv function %tmp.51 :selectedClubName;
+        %tmp.53 = invoke %tmp.51 %tmp.52();
+        symbol [ toUpper %tmp.54 27 87 94 ];
+        %tmp.54 = getv function %tmp.53 :toUpper;
+        %tmp.55 = invoke %tmp.53 %tmp.54();
+        symbol [ Graphics %tmp.56 28 12 20 ];
+        %tmp.56 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.57 28 21 40 ];
+        %tmp.57 = getv %tmp.56 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.58 28 43 51 ];
+        %tmp.58 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.59 28 52 72 ];
+        %tmp.59 = getv %tmp.58 :TEXT_JUSTIFY_VCENTER;
+        %tmp.60 = bitor %tmp.57 %tmp.59;
+        invoke %tmp.39 %tmp.40(%tmp.41, %tmp.46, %tmp.48, %tmp.55, %tmp.60);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 30 8 ]
+        %tmp.61 = lgetv %dc;
+        symbol [ dc %tmp.61 30 8 10 ];
+        symbol [ setColor %tmp.62 30 11 19 ];
+        %tmp.62 = getv function %tmp.61 :setColor;
+        symbol [ HALO %tmp.64 30 20 24 ];
+        %tmp.64 = getv ? :HALO;
+        symbol [ BG %tmp.66 30 26 28 ];
+        %tmp.66 = getv ? :BG;
+        invoke %tmp.61 %tmp.62(%tmp.64, %tmp.66);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 31 8 ]
+        %tmp.67 = lgetv %dc;
+        symbol [ dc %tmp.67 31 8 10 ];
+        symbol [ fillCircle %tmp.68 31 11 21 ];
+        %tmp.68 = getv function %tmp.67 :fillCircle;
+        %tmp.69 = lgetv %cx.3;
+        symbol [ cx %tmp.69 31 22 24 ];
+        %tmp.70 = lgetv %cy.4;
+        symbol [ cy %tmp.70 31 26 28 ];
+        %tmp.71 = lgetv %outerR.5;
+        symbol [ outerR %tmp.71 31 30 36 ];
+        invoke %tmp.67 %tmp.68(%tmp.69, %tmp.70, %tmp.71);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 32 8 ]
+        %tmp.72 = lgetv %dc;
+        symbol [ dc %tmp.72 32 8 10 ];
+        symbol [ setColor %tmp.73 32 11 19 ];
+        %tmp.73 = getv function %tmp.72 :setColor;
+        symbol [ LIME %tmp.75 32 20 24 ];
+        %tmp.75 = getv ? :LIME;
+        symbol [ BG %tmp.77 32 26 28 ];
+        %tmp.77 = getv ? :BG;
+        invoke %tmp.72 %tmp.73(%tmp.75, %tmp.77);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 33 8 ]
+        %tmp.78 = lgetv %dc;
+        symbol [ dc %tmp.78 33 8 10 ];
+        symbol [ fillCircle %tmp.79 33 11 21 ];
+        %tmp.79 = getv function %tmp.78 :fillCircle;
+        %tmp.80 = lgetv %cx.3;
+        symbol [ cx %tmp.80 33 22 24 ];
+        %tmp.81 = lgetv %cy.4;
+        symbol [ cy %tmp.81 33 26 28 ];
+        %tmp.82 = lgetv %innerR.6;
+        symbol [ innerR %tmp.82 33 30 36 ];
+        invoke %tmp.78 %tmp.79(%tmp.80, %tmp.81, %tmp.82);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 35 8 ]
+        %tmp.83 = lgetv %dc;
+        symbol [ dc %tmp.83 35 8 10 ];
+        symbol [ setColor %tmp.84 35 11 19 ];
+        %tmp.84 = getv function %tmp.83 :setColor;
+        symbol [ BG %tmp.86 35 20 22 ];
+        %tmp.86 = getv ? :BG;
+        symbol [ Graphics %tmp.87 35 24 32 ];
+        %tmp.87 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.88 35 33 50 ];
+        %tmp.88 = getv %tmp.87 :COLOR_TRANSPARENT;
+        invoke %tmp.83 %tmp.84(%tmp.86, %tmp.88);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 36 8 ]
+        %tmp.89 = lgetv %dc;
+        symbol [ dc %tmp.89 36 8 10 ];
+        symbol [ drawText %tmp.90 36 11 19 ];
+        %tmp.90 = getv function %tmp.89 :drawText;
+        %tmp.91 = lgetv %cx.3;
+        symbol [ cx %tmp.91 36 20 22 ];
+        %tmp.92 = lgetv %cy.4;
+        symbol [ cy %tmp.92 36 24 26 ];
+        symbol [ Graphics %tmp.93 36 28 36 ];
+        %tmp.93 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.94 36 37 48 ];
+        %tmp.94 = getv %tmp.93 :FONT_MEDIUM;
+        %tmp.95 = "HIT";
+        symbol [ Graphics %tmp.96 37 12 20 ];
+        %tmp.96 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.97 37 21 40 ];
+        %tmp.97 = getv %tmp.96 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.98 37 43 51 ];
+        %tmp.98 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.99 37 52 72 ];
+        %tmp.99 = getv %tmp.98 :TEXT_JUSTIFY_VCENTER;
+        %tmp.100 = bitor %tmp.97 %tmp.99;
+        invoke %tmp.89 %tmp.90(%tmp.91, %tmp.92, %tmp.94, %tmp.95, %tmp.100);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 39 8 ]
+        %tmp.101 = lgetv %dc;
+        symbol [ dc %tmp.101 39 8 10 ];
+        symbol [ setColor %tmp.102 39 11 19 ];
+        %tmp.102 = getv function %tmp.101 :setColor;
+        symbol [ MUTED %tmp.104 39 20 25 ];
+        %tmp.104 = getv ? :MUTED;
+        symbol [ Graphics %tmp.105 39 27 35 ];
+        %tmp.105 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.106 39 36 53 ];
+        %tmp.106 = getv %tmp.105 :COLOR_TRANSPARENT;
+        invoke %tmp.101 %tmp.102(%tmp.104, %tmp.106);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 40 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop" ]
+        %gpsStatus.7 = local;
+        symbol [ gpsStatus %gpsStatus.7 40 12 21 ];
+        %tmp.107 = "WAITING FOR GPS";
+        lputv %gpsStatus.7 %tmp.107;
+        symbol [ gpsStatus %gpsStatus.7 40 12 21 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 41 8 ]
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_41_8_41_64_if_stmt:
+        %tmp.108 = self;
+        symbol [ getApp %tmp.109 41 12 18 ];
+        %tmp.109 = getv function %tmp.108 :getApp;
+        %tmp.110 = invoke %tmp.108 %tmp.109();
+        symbol [ gpsLat %tmp.111 41 21 27 ];
+        %tmp.111 = getv %tmp.110 :gpsLat;
+        %tmp.112 = null;
+        %tmp.113 = ne %tmp.111 %tmp.112;
+        bf %tmp.113 @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_41_8_41_64_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_41_8_41_64_if_true:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_41_37_41_64_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 41 39 ]
+        %tmp.114 = "GPS READY";
+        lputv %gpsStatus.7 %tmp.114;
+        symbol [ gpsStatus %gpsStatus.7 41 39 48 ];
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_41_37_41_64_stop:
+        goto @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_41_8_41_64_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_41_8_41_64_if_end:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 42 8 ]
+        %tmp.115 = lgetv %dc;
+        symbol [ dc %tmp.115 42 8 10 ];
+        symbol [ drawText %tmp.116 42 11 19 ];
+        %tmp.116 = getv function %tmp.115 :drawText;
+        %tmp.117 = lgetv %cx.3;
+        symbol [ cx %tmp.117 42 20 22 ];
+        %tmp.118 = lgetv %h.2;
+        symbol [ h %tmp.118 42 24 25 ];
+        %tmp.119 = 79;
+        %tmp.120 = mul %tmp.118 %tmp.119;
+        %tmp.121 = 100;
+        %tmp.122 = div %tmp.120 %tmp.121;
+        symbol [ Graphics %tmp.123 42 38 46 ];
+        %tmp.123 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.124 42 47 57 ];
+        %tmp.124 = getv %tmp.123 :FONT_XTINY;
+        %tmp.125 = lgetv %gpsStatus.7;
+        symbol [ gpsStatus %tmp.125 42 59 68 ];
+        symbol [ Graphics %tmp.126 43 12 20 ];
+        %tmp.126 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.127 43 21 40 ];
+        %tmp.127 = getv %tmp.126 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.128 43 43 51 ];
+        %tmp.128 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.129 43 52 72 ];
+        %tmp.129 = getv %tmp.128 :TEXT_JUSTIFY_VCENTER;
+        %tmp.130 = bitor %tmp.127 %tmp.129;
+        invoke %tmp.115 %tmp.116(%tmp.117, %tmp.122, %tmp.124, %tmp.125, %tmp.130);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc" 44 8 ]
+        %tmp.131 = lgetv %dc;
+        symbol [ dc %tmp.131 44 8 10 ];
+        symbol [ drawText %tmp.132 44 11 19 ];
+        %tmp.132 = getv function %tmp.131 :drawText;
+        %tmp.133 = lgetv %cx.3;
+        symbol [ cx %tmp.133 44 20 22 ];
+        %tmp.134 = lgetv %h.2;
+        symbol [ h %tmp.134 44 24 25 ];
+        %tmp.135 = 86;
+        %tmp.136 = mul %tmp.134 %tmp.135;
+        %tmp.137 = 100;
+        %tmp.138 = div %tmp.136 %tmp.137;
+        symbol [ Graphics %tmp.139 44 38 46 ];
+        %tmp.139 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.140 44 47 57 ];
+        %tmp.140 = getv %tmp.139 :FONT_XTINY;
+        %tmp.141 = self;
+        symbol [ getApp %tmp.142 44 59 65 ];
+        %tmp.142 = getv function %tmp.141 :getApp;
+        %tmp.143 = invoke %tmp.141 %tmp.142();
+        symbol [ motionStatusText %tmp.144 44 68 84 ];
+        %tmp.144 = getv function %tmp.143 :motionStatusText;
+        %tmp.145 = invoke %tmp.143 %tmp.144();
+        symbol [ Graphics %tmp.146 45 12 20 ];
+        %tmp.146 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.147 45 21 40 ];
+        %tmp.147 = getv %tmp.146 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.148 45 43 51 ];
+        %tmp.148 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.149 45 52 72 ];
+        %tmp.149 = getv %tmp.148 :TEXT_JUSTIFY_VCENTER;
+        %tmp.150 = bitor %tmp.147 %tmp.149;
+        invoke %tmp.131 %tmp.132(%tmp.133, %tmp.138, %tmp.140, %tmp.145, %tmp.150);
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_TrackShotView_mc_15_40_46_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_TrackShotView.mc"; @line = 1; ]
+<init> {
+}

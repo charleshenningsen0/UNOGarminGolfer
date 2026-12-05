@@ -31,6 +31,8 @@ class HCI_GOLFApp extends Application.AppBase {
     var shotStartLat = null;
     var shotStartLon = null;
     var shotYards = null;
+    var shotClubName = null;
+    var freePlayShotHistory = [];
 
     // Saved ball per hole (index = hole - 1): [lat, lon] or null
     var balls = [null, null, null, null, null];
@@ -134,6 +136,7 @@ class HCI_GOLFApp extends Application.AppBase {
             WatchUi.pushView(new HCI_StartHoleView(), new HCI_StartDelegate(), WatchUi.SLIDE_UP);
         } else {
             gameMode = "freeplay";
+            freePlayShotHistory = [];
             resetFreePlayShot();
             setMotionMode("clubs");
             WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
@@ -149,6 +152,22 @@ class HCI_GOLFApp extends Application.AppBase {
         shotStartLat = null;
         shotStartLon = null;
         shotYards = null;
+        shotClubName = null;
+    }
+
+    function continueFreePlay() as Void {
+        if (shotYards != null && shotClubName != null) {
+            if (freePlayShotHistory.size() < 3) {
+                freePlayShotHistory.add([shotYards, shotClubName]);
+            } else {
+                freePlayShotHistory[0] = freePlayShotHistory[1];
+                freePlayShotHistory[1] = freePlayShotHistory[2];
+                freePlayShotHistory[2] = [shotYards, shotClubName];
+            }
+        }
+        resetFreePlayShot();
+        setMotionMode("clubs");
+        WatchUi.switchToView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_RIGHT);
     }
 
     function modeNameAt(index as Number) as String {
@@ -274,12 +293,14 @@ class HCI_GOLFApp extends Application.AppBase {
         } else if (motionMode == "locate") {
             if (!setBallHere()) { return; }
             setMotionMode("distance");
-            WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+            if (gameMode == "freeplay") {
+                WatchUi.switchToView(new HCI_FreePlayDistanceView(), new HCI_FreePlayDistanceDelegate(), WatchUi.SLIDE_LEFT);
+            } else {
+                WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+            }
         } else if (motionMode == "distance") {
             if (gameMode == "freeplay") {
-                resetFreePlayShot();
-                setMotionMode("clubs");
-                WatchUi.switchToView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_RIGHT);
+                continueFreePlay();
             } else {
                 setMotionMode("start");
                 changeHole(1);
@@ -326,6 +347,7 @@ class HCI_GOLFApp extends Application.AppBase {
         shotStartLat = gpsLat;
         shotStartLon = gpsLon;
         shotYards = null;
+        shotClubName = selectedClubName();
         return true;
     }
 
@@ -360,6 +382,25 @@ class HCI_GOLFApp extends Application.AppBase {
     function shotYardsValueText() as String {
         if (shotYards == null) { return "--"; }
         return shotYards.toString();
+    }
+
+    function freePlayClubText() as String {
+        if (shotClubName != null) { return shotClubName; }
+        return selectedClubName();
+    }
+
+    function freePlayShotCount() as Number {
+        return freePlayShotHistory.size();
+    }
+
+    function freePlayShotClubAt(index as Number) as String {
+        var shot = freePlayShotHistory[index] as Lang.Array;
+        return shot[1] as String;
+    }
+
+    function freePlayShotYardsAt(index as Number) as Number {
+        var shot = freePlayShotHistory[index] as Lang.Array;
+        return shot[0] as Number;
     }
 
     // Removes this hole's saved ball position (useful for testing).

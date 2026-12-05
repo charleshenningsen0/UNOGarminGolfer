@@ -110,7 +110,11 @@ class HCI_LocateDelegate extends WatchUi.BehaviorDelegate {
     function onSelect() as Boolean {
         if (getApp().setBallHere()) {
             getApp().setMotionMode("distance");
-            WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+            if (getApp().isFreePlay()) {
+                WatchUi.switchToView(new HCI_FreePlayDistanceView(), new HCI_FreePlayDistanceDelegate(), WatchUi.SLIDE_LEFT);
+            } else {
+                WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+            }
         }
         return true;
     }
@@ -129,20 +133,31 @@ class HCI_DistanceDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        if (getApp().isFreePlay()) {
-            getApp().resetFreePlayShot();
-            getApp().setMotionMode("clubs");
-            WatchUi.switchToView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_RIGHT);
-        } else {
-            getApp().changeHole(1);
-            getApp().setMotionMode("start");
-            WatchUi.popView(WatchUi.SLIDE_RIGHT);
-        }
+        getApp().changeHole(1);
+        getApp().setMotionMode("start");
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
         return true;
     }
 
     function onBack() as Boolean {
         getApp().returnToStart();
+        return true;
+    }
+}
+
+class HCI_FreePlayDistanceDelegate extends WatchUi.BehaviorDelegate {
+
+    function initialize() {
+        BehaviorDelegate.initialize();
+    }
+
+    function onSelect() as Boolean {
+        getApp().continueFreePlay();
+        return true;
+    }
+
+    function onBack() as Boolean {
+        getApp().continueFreePlay();
         return true;
     }
 }

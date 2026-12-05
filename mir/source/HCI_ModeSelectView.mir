@@ -1,0 +1,335 @@
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Graphics,1,14,22]; ]
+import Toybox.Graphics;
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [WatchUi,2,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 4; @symbol_classdef = [HCI_ModeSelectView,4,6,24]; @symbol_extends<0> = [WatchUi,4,33,40]; @symbol_extends<1> = [View,4,41,45]; ]
+class HCI_ModeSelectView extends WatchUi.View {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 6; @position = 10; @symbol_constdef = [BG,6,10,12]; ]
+    const BG = 0x0B0C0A;
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 7; @position = 10; @symbol_constdef = [LIME,7,10,14]; ]
+    const LIME = 0xCCFF66;
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 8; @position = 10; @symbol_constdef = [WHITE,8,10,15]; ]
+    const WHITE = 0xF2F2F0;
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 10; @symbol_functiondef = [initialize,10,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_10_26_12_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 11 8 ]
+        symbol [ View %tmp.2 11 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 11 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_10_26_12_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 14; @symbol_functiondef = [onUpdate,14,13,21]; @symbol_param<0> = [dc,14,22,24]; @symbol_param<0>_type<0> = [Dc,14,28,30]; ]
+    function onUpdate(dc as Dc) as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 15 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 15 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 15 16 18 ];
+        symbol [ getWidth %tmp.2 15 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 15 12 13 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 16 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 16 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 16 16 18 ];
+        symbol [ getHeight %tmp.5 16 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 16 12 13 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 17 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_stop" ]
+        %cx.3 = local;
+        symbol [ cx %cx.3 17 12 14 ];
+        %tmp.7 = lgetv %w.1;
+        symbol [ w %tmp.7 17 17 18 ];
+        %tmp.8 = 2;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        lputv %cx.3 %tmp.9;
+        symbol [ cx %cx.3 17 12 14 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 18 8 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_stop" ]
+        %app.4 = local;
+        symbol [ app %app.4 18 12 15 ];
+        %tmp.10 = self;
+        symbol [ getApp %tmp.11 18 18 24 ];
+        %tmp.11 = getv function %tmp.10 :getApp;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        lputv %app.4 %tmp.12;
+        symbol [ app %app.4 18 12 15 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 20 8 ]
+        %tmp.13 = lgetv %dc;
+        symbol [ dc %tmp.13 20 8 10 ];
+        symbol [ setColor %tmp.14 20 11 19 ];
+        %tmp.14 = getv function %tmp.13 :setColor;
+        symbol [ BG %tmp.16 20 20 22 ];
+        %tmp.16 = getv ? :BG;
+        symbol [ BG %tmp.18 20 24 26 ];
+        %tmp.18 = getv ? :BG;
+        invoke %tmp.13 %tmp.14(%tmp.16, %tmp.18);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 21 8 ]
+        %tmp.19 = lgetv %dc;
+        symbol [ dc %tmp.19 21 8 10 ];
+        symbol [ clear %tmp.20 21 11 16 ];
+        %tmp.20 = getv function %tmp.19 :clear;
+        invoke %tmp.19 %tmp.20();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 23 8 ]
+        %tmp.21 = lgetv %dc;
+        symbol [ dc %tmp.21 23 8 10 ];
+        symbol [ setColor %tmp.22 23 11 19 ];
+        %tmp.22 = getv function %tmp.21 :setColor;
+        symbol [ WHITE %tmp.24 23 20 25 ];
+        %tmp.24 = getv ? :WHITE;
+        symbol [ Graphics %tmp.25 23 27 35 ];
+        %tmp.25 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.26 23 36 53 ];
+        %tmp.26 = getv %tmp.25 :COLOR_TRANSPARENT;
+        invoke %tmp.21 %tmp.22(%tmp.24, %tmp.26);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 24 8 ]
+        %tmp.27 = lgetv %dc;
+        symbol [ dc %tmp.27 24 8 10 ];
+        symbol [ drawText %tmp.28 24 11 19 ];
+        %tmp.28 = getv function %tmp.27 :drawText;
+        %tmp.29 = lgetv %cx.3;
+        symbol [ cx %tmp.29 24 20 22 ];
+        %tmp.30 = lgetv %h.2;
+        symbol [ h %tmp.30 24 24 25 ];
+        %tmp.31 = 29;
+        %tmp.32 = mul %tmp.30 %tmp.31;
+        %tmp.33 = 100;
+        %tmp.34 = div %tmp.32 %tmp.33;
+        symbol [ Graphics %tmp.35 24 38 46 ];
+        %tmp.35 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.36 24 47 57 ];
+        %tmp.36 = getv %tmp.35 :FONT_XTINY;
+        %tmp.37 = "HCI Golf App :)";
+        symbol [ Graphics %tmp.38 25 12 20 ];
+        %tmp.38 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.39 25 21 40 ];
+        %tmp.39 = getv %tmp.38 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.40 25 43 51 ];
+        %tmp.40 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.41 25 52 72 ];
+        %tmp.41 = getv %tmp.40 :TEXT_JUSTIFY_VCENTER;
+        %tmp.42 = bitor %tmp.39 %tmp.41;
+        invoke %tmp.27 %tmp.28(%tmp.29, %tmp.34, %tmp.36, %tmp.37, %tmp.42);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 27 8 ]
+        for @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_test @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_incr @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_init:
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_begin" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_end" ]
+        %i.5 = local;
+        symbol [ i %i.5 27 17 18 ];
+        %tmp.43 = 0;
+        lputv %i.5 %tmp.43;
+        symbol [ i %i.5 27 17 18 ];
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_test:
+        %tmp.44 = lgetv %i.5;
+        symbol [ i %tmp.44 27 24 25 ];
+        %tmp.45 = 2;
+        %tmp.46 = lt %tmp.44 %tmp.45;
+        bf %tmp.46 @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_begin:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_36_41_8_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 28 12 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_36_41_8_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_36_41_8_stop" ]
+        %label.6 = local;
+        symbol [ label %label.6 28 16 21 ];
+        %tmp.47 = lgetv %app.4;
+        symbol [ app %tmp.47 28 24 27 ];
+        symbol [ modeNameAt %tmp.48 28 28 38 ];
+        %tmp.48 = getv function %tmp.47 :modeNameAt;
+        %tmp.49 = lgetv %i.5;
+        symbol [ i %tmp.49 28 39 40 ];
+        %tmp.50 = invoke %tmp.47 %tmp.48(%tmp.49);
+        lputv %label.6 %tmp.50;
+        symbol [ label %label.6 28 16 21 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 29 12 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_36_41_8_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_36_41_8_stop" ]
+        %y.7 = local;
+        symbol [ y %y.7 29 16 17 ];
+        %tmp.51 = lgetv %h.2;
+        symbol [ h %tmp.51 29 20 21 ];
+        %tmp.52 = 59;
+        %tmp.53 = lgetv %i.5;
+        symbol [ i %tmp.53 29 30 31 ];
+        %tmp.54 = 21;
+        %tmp.55 = mul %tmp.53 %tmp.54;
+        %tmp.56 = add %tmp.52 %tmp.55;
+        %tmp.57 = mul %tmp.51 %tmp.56;
+        %tmp.58 = 100;
+        %tmp.59 = div %tmp.57 %tmp.58;
+        lputv %y.7 %tmp.59;
+        symbol [ y %y.7 29 16 17 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 30 12 ]
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_12_38_12_if_stmt:
+        %tmp.60 = lgetv %i.5;
+        symbol [ i %tmp.60 30 16 17 ];
+        %tmp.61 = lgetv %app.4;
+        symbol [ app %tmp.61 30 21 24 ];
+        symbol [ selectedModeIndex %tmp.62 30 25 42 ];
+        %tmp.62 = getv %tmp.61 :selectedModeIndex;
+        %tmp.63 = eq %tmp.60 %tmp.62;
+        bf %tmp.63 @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_12_38_12_if_else_false;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_12_38_12_if_true:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_44_36_12_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 31 16 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_44_36_12_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_44_36_12_stop" ]
+        %rowW.8 = local;
+        symbol [ rowW %rowW.8 31 20 24 ];
+        %tmp.64 = lgetv %dc;
+        symbol [ dc %tmp.64 31 27 29 ];
+        symbol [ getTextWidthInPixels %tmp.65 31 30 50 ];
+        %tmp.65 = getv function %tmp.64 :getTextWidthInPixels;
+        %tmp.66 = lgetv %label.6;
+        symbol [ label %tmp.66 31 51 56 ];
+        symbol [ Graphics %tmp.67 31 58 66 ];
+        %tmp.67 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.68 31 67 77 ];
+        %tmp.68 = getv %tmp.67 :FONT_XTINY;
+        %tmp.69 = invoke %tmp.64 %tmp.65(%tmp.66, %tmp.68);
+        %tmp.70 = lgetv %w.1;
+        symbol [ w %tmp.70 31 81 82 ];
+        %tmp.71 = 12;
+        %tmp.72 = mul %tmp.70 %tmp.71;
+        %tmp.73 = 100;
+        %tmp.74 = div %tmp.72 %tmp.73;
+        %tmp.75 = add %tmp.69 %tmp.74;
+        lputv %rowW.8 %tmp.75;
+        symbol [ rowW %rowW.8 31 20 24 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 32 16 ]
+        [ "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_44_36_12_start" "C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_44_36_12_stop" ]
+        %rowH.9 = local;
+        symbol [ rowH %rowH.9 32 20 24 ];
+        %tmp.76 = lgetv %h.2;
+        symbol [ h %tmp.76 32 27 28 ];
+        %tmp.77 = 12;
+        %tmp.78 = mul %tmp.76 %tmp.77;
+        %tmp.79 = 100;
+        %tmp.80 = div %tmp.78 %tmp.79;
+        lputv %rowH.9 %tmp.80;
+        symbol [ rowH %rowH.9 32 20 24 ];
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 33 16 ]
+        %tmp.81 = lgetv %dc;
+        symbol [ dc %tmp.81 33 16 18 ];
+        symbol [ setColor %tmp.82 33 19 27 ];
+        %tmp.82 = getv function %tmp.81 :setColor;
+        symbol [ LIME %tmp.84 33 28 32 ];
+        %tmp.84 = getv ? :LIME;
+        symbol [ BG %tmp.86 33 34 36 ];
+        %tmp.86 = getv ? :BG;
+        invoke %tmp.81 %tmp.82(%tmp.84, %tmp.86);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 34 16 ]
+        %tmp.87 = lgetv %dc;
+        symbol [ dc %tmp.87 34 16 18 ];
+        symbol [ fillRoundedRectangle %tmp.88 34 19 39 ];
+        %tmp.88 = getv function %tmp.87 :fillRoundedRectangle;
+        %tmp.89 = lgetv %cx.3;
+        symbol [ cx %tmp.89 34 40 42 ];
+        %tmp.90 = lgetv %rowW.8;
+        symbol [ rowW %tmp.90 34 45 49 ];
+        %tmp.91 = 2;
+        %tmp.92 = div %tmp.90 %tmp.91;
+        %tmp.93 = sub %tmp.89 %tmp.92;
+        %tmp.94 = lgetv %y.7;
+        symbol [ y %tmp.94 34 55 56 ];
+        %tmp.95 = lgetv %rowH.9;
+        symbol [ rowH %tmp.95 34 59 63 ];
+        %tmp.96 = 2;
+        %tmp.97 = div %tmp.95 %tmp.96;
+        %tmp.98 = sub %tmp.94 %tmp.97;
+        %tmp.99 = lgetv %rowW.8;
+        symbol [ rowW %tmp.99 34 69 73 ];
+        %tmp.100 = lgetv %rowH.9;
+        symbol [ rowH %tmp.100 34 75 79 ];
+        %tmp.101 = lgetv %rowH.9;
+        symbol [ rowH %tmp.101 34 81 85 ];
+        %tmp.102 = 2;
+        %tmp.103 = div %tmp.101 %tmp.102;
+        invoke %tmp.87 %tmp.88(%tmp.93, %tmp.98, %tmp.99, %tmp.100, %tmp.103);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 35 16 ]
+        %tmp.104 = lgetv %dc;
+        symbol [ dc %tmp.104 35 16 18 ];
+        symbol [ setColor %tmp.105 35 19 27 ];
+        %tmp.105 = getv function %tmp.104 :setColor;
+        symbol [ BG %tmp.107 35 28 30 ];
+        %tmp.107 = getv ? :BG;
+        symbol [ Graphics %tmp.108 35 32 40 ];
+        %tmp.108 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.109 35 41 58 ];
+        %tmp.109 = getv %tmp.108 :COLOR_TRANSPARENT;
+        invoke %tmp.104 %tmp.105(%tmp.107, %tmp.109);
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_44_36_12_stop:
+        goto @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_12_38_12_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_12_38_12_if_else_false:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_36_19_38_12_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 37 16 ]
+        %tmp.110 = lgetv %dc;
+        symbol [ dc %tmp.110 37 16 18 ];
+        symbol [ setColor %tmp.111 37 19 27 ];
+        %tmp.111 = getv function %tmp.110 :setColor;
+        symbol [ WHITE %tmp.113 37 28 33 ];
+        %tmp.113 = getv ? :WHITE;
+        symbol [ Graphics %tmp.114 37 35 43 ];
+        %tmp.114 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.115 37 44 61 ];
+        %tmp.115 = getv %tmp.114 :COLOR_TRANSPARENT;
+        invoke %tmp.110 %tmp.111(%tmp.113, %tmp.115);
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_36_19_38_12_stop:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_30_12_38_12_if_end:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 39 12 ]
+        %tmp.116 = lgetv %dc;
+        symbol [ dc %tmp.116 39 12 14 ];
+        symbol [ drawText %tmp.117 39 15 23 ];
+        %tmp.117 = getv function %tmp.116 :drawText;
+        %tmp.118 = lgetv %cx.3;
+        symbol [ cx %tmp.118 39 24 26 ];
+        %tmp.119 = lgetv %y.7;
+        symbol [ y %tmp.119 39 28 29 ];
+        symbol [ Graphics %tmp.120 39 31 39 ];
+        %tmp.120 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.121 39 40 50 ];
+        %tmp.121 = getv %tmp.120 :FONT_XTINY;
+        %tmp.122 = lgetv %label.6;
+        symbol [ label %tmp.122 39 52 57 ];
+        symbol [ Graphics %tmp.123 40 16 24 ];
+        %tmp.123 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.124 40 25 44 ];
+        %tmp.124 = getv %tmp.123 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.125 40 47 55 ];
+        %tmp.125 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.126 40 56 76 ];
+        %tmp.126 = getv %tmp.125 :TEXT_JUSTIFY_VCENTER;
+        %tmp.127 = bitor %tmp.124 %tmp.126;
+        invoke %tmp.116 %tmp.117(%tmp.118, %tmp.119, %tmp.121, %tmp.122, %tmp.127);
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_36_41_8_stop:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_incr:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc" 27 ]
+        %tmp.130 = lgetv %i.5;
+        symbol [ i %tmp.130 27 31 32 ];
+        %tmp.131 = add %tmp.130 1;
+        lputv %i.5 %tmp.131;
+        symbol [ i %i.5 27 31 32 ];
+        goto @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_test;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_27_8_41_8_for_end:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_ModeSelectView_mc_14_40_42_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI_ModeSelectView.mc"; @line = 1; ]
+<init> {
+}

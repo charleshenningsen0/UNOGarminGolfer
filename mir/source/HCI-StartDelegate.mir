@@ -1,0 +1,616 @@
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+import Toybox.Lang;
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [WatchUi,2,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 5; @symbol_classdef = [HCI_StartDelegate,5,6,23]; @symbol_extends<0> = [WatchUi,5,32,39]; @symbol_extends<1> = [BehaviorDelegate,5,40,56]; ]
+class HCI_StartDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 7; @symbol_functiondef = [initialize,7,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_7_26_9_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 8 8 ]
+        symbol [ BehaviorDelegate %tmp.2 8 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 8 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_7_26_9_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 11; @symbol_functiondef = [onSelect,11,13,21]; @symbol_return<0> = [Boolean,11,27,34]; ]
+    function onSelect() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_11_35_15_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 12 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 12 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ setMotionMode %tmp.4 12 17 30 ];
+        %tmp.4 = getv function %tmp.3 :setMotionMode;
+        %tmp.5 = "clubs";
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 13 8 ]
+        symbol [ WatchUi %tmp.6 13 8 15 ];
+        %tmp.6 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.7 13 16 24 ];
+        %tmp.7 = getv function %tmp.6 :pushView;
+        symbol [ HCI_ChooseClubView %tmp.11 13 29 47 ];
+        %tmp.11 = getv ? :HCI_ChooseClubView;
+        %tmp.8 = newc %tmp.11 ();
+        symbol [ HCI_ChooseClubDelegate %tmp.15 13 55 77 ];
+        %tmp.15 = getv ? :HCI_ChooseClubDelegate;
+        %tmp.12 = newc %tmp.15 ();
+        symbol [ WatchUi %tmp.16 13 81 88 ];
+        %tmp.16 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.17 13 89 97 ];
+        %tmp.17 = getv %tmp.16 :SLIDE_UP;
+        invoke %tmp.6 %tmp.7(%tmp.8, %tmp.12, %tmp.17);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 14 8 ]
+        %tmp.18 = true;
+        ret %tmp.18;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_11_35_15_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 17; @symbol_functiondef = [onNextPage,17,13,23]; @symbol_return<0> = [Boolean,17,29,36]; ]
+    function onNextPage() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_17_37_20_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 18 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 18 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ changeHole %tmp.4 18 17 27 ];
+        %tmp.4 = getv function %tmp.3 :changeHole;
+        %tmp.5 = 1;
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 19 8 ]
+        %tmp.6 = true;
+        ret %tmp.6;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_17_37_20_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 22; @symbol_functiondef = [onPreviousPage,22,13,27]; @symbol_return<0> = [Boolean,22,33,40]; ]
+    function onPreviousPage() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_22_41_25_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 23 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 23 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ changeHole %tmp.4 23 17 27 ];
+        %tmp.4 = getv function %tmp.3 :changeHole;
+        %tmp.5 = -1;
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 24 8 ]
+        %tmp.6 = true;
+        ret %tmp.6;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_22_41_25_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 27; @symbol_functiondef = [onBack,27,13,19]; @symbol_return<0> = [Boolean,27,25,32]; ]
+    function onBack() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_27_33_30_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 28 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 28 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ returnToModeSelect %tmp.4 28 17 35 ];
+        %tmp.4 = getv function %tmp.3 :returnToModeSelect;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 29 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_27_33_30_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 33; @symbol_classdef = [HCI_ModeSelectDelegate,33,6,28]; @symbol_extends<0> = [WatchUi,33,37,44]; @symbol_extends<1> = [BehaviorDelegate,33,45,61]; ]
+class HCI_ModeSelectDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 33; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 33; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 35; @symbol_functiondef = [initialize,35,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_35_26_37_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 36 8 ]
+        symbol [ BehaviorDelegate %tmp.2 36 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 36 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_35_26_37_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 39; @symbol_functiondef = [onSelect,39,13,21]; @symbol_return<0> = [Boolean,39,27,34]; ]
+    function onSelect() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_39_35_42_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 40 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 40 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ startSelectedMode %tmp.4 40 17 34 ];
+        %tmp.4 = getv function %tmp.3 :startSelectedMode;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 41 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_39_35_42_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 44; @symbol_functiondef = [onNextPage,44,13,23]; @symbol_return<0> = [Boolean,44,29,36]; ]
+    function onNextPage() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_44_37_47_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 45 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 45 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ changeModeSelection %tmp.4 45 17 36 ];
+        %tmp.4 = getv function %tmp.3 :changeModeSelection;
+        %tmp.5 = 1;
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 46 8 ]
+        %tmp.6 = true;
+        ret %tmp.6;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_44_37_47_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 49; @symbol_functiondef = [onPreviousPage,49,13,27]; @symbol_return<0> = [Boolean,49,33,40]; ]
+    function onPreviousPage() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_49_41_52_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 50 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 50 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ changeModeSelection %tmp.4 50 17 36 ];
+        %tmp.4 = getv function %tmp.3 :changeModeSelection;
+        %tmp.5 = -1;
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 51 8 ]
+        %tmp.6 = true;
+        ret %tmp.6;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_49_41_52_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 55; @symbol_classdef = [HCI_ChooseClubDelegate,55,6,28]; @symbol_extends<0> = [WatchUi,55,37,44]; @symbol_extends<1> = [BehaviorDelegate,55,45,61]; ]
+class HCI_ChooseClubDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 55; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 55; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 57; @symbol_functiondef = [initialize,57,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_57_26_59_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 58 8 ]
+        symbol [ BehaviorDelegate %tmp.2 58 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 58 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_57_26_59_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 61; @symbol_functiondef = [onSelect,61,13,21]; @symbol_return<0> = [Boolean,61,27,34]; ]
+    function onSelect() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_61_35_65_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 62 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 62 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ setMotionMode %tmp.4 62 17 30 ];
+        %tmp.4 = getv function %tmp.3 :setMotionMode;
+        %tmp.5 = "track";
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 63 8 ]
+        symbol [ WatchUi %tmp.6 63 8 15 ];
+        %tmp.6 = getm $.Toybox.WatchUi;
+        symbol [ switchToView %tmp.7 63 16 28 ];
+        %tmp.7 = getv function %tmp.6 :switchToView;
+        symbol [ HCI_TrackShotView %tmp.11 63 33 50 ];
+        %tmp.11 = getv ? :HCI_TrackShotView;
+        %tmp.8 = newc %tmp.11 ();
+        symbol [ HCI_TrackShotDelegate %tmp.15 63 58 79 ];
+        %tmp.15 = getv ? :HCI_TrackShotDelegate;
+        %tmp.12 = newc %tmp.15 ();
+        symbol [ WatchUi %tmp.16 63 83 90 ];
+        %tmp.16 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.17 63 91 101 ];
+        %tmp.17 = getv %tmp.16 :SLIDE_LEFT;
+        invoke %tmp.6 %tmp.7(%tmp.8, %tmp.12, %tmp.17);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 64 8 ]
+        %tmp.18 = true;
+        ret %tmp.18;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_61_35_65_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 67; @symbol_functiondef = [onNextPage,67,13,23]; @symbol_return<0> = [Boolean,67,29,36]; ]
+    function onNextPage() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_67_37_70_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 68 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 68 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ changeClub %tmp.4 68 17 27 ];
+        %tmp.4 = getv function %tmp.3 :changeClub;
+        %tmp.5 = 1;
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 69 8 ]
+        %tmp.6 = true;
+        ret %tmp.6;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_67_37_70_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 72; @symbol_functiondef = [onPreviousPage,72,13,27]; @symbol_return<0> = [Boolean,72,33,40]; ]
+    function onPreviousPage() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_72_41_75_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 73 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 73 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ changeClub %tmp.4 73 17 27 ];
+        %tmp.4 = getv function %tmp.3 :changeClub;
+        %tmp.5 = -1;
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 74 8 ]
+        %tmp.6 = true;
+        ret %tmp.6;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_72_41_75_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 77; @symbol_functiondef = [onBack,77,13,19]; @symbol_return<0> = [Boolean,77,25,32]; ]
+    function onBack() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_77_33_80_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 78 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 78 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ returnToStart %tmp.4 78 17 30 ];
+        %tmp.4 = getv function %tmp.3 :returnToStart;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 79 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_77_33_80_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 83; @symbol_classdef = [HCI_TrackShotDelegate,83,6,27]; @symbol_extends<0> = [WatchUi,83,36,43]; @symbol_extends<1> = [BehaviorDelegate,83,44,60]; ]
+class HCI_TrackShotDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 83; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 83; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 85; @symbol_functiondef = [initialize,85,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_85_26_87_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 86 8 ]
+        symbol [ BehaviorDelegate %tmp.2 86 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 86 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_85_26_87_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 89; @symbol_functiondef = [onSelect,89,13,21]; @symbol_return<0> = [Boolean,89,27,34]; ]
+    function onSelect() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_89_35_95_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 90 8 ]
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_90_8_93_8_if_stmt:
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 90 12 18 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ recordShot %tmp.4 90 21 31 ];
+        %tmp.4 = getv function %tmp.3 :recordShot;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        bf %tmp.5 @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_90_8_93_8_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_90_8_93_8_if_true:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_90_35_93_8_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 91 12 ]
+        %tmp.6 = self;
+        symbol [ getApp %tmp.7 91 12 18 ];
+        %tmp.7 = getv function %tmp.6 :getApp;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        symbol [ setMotionMode %tmp.9 91 21 34 ];
+        %tmp.9 = getv function %tmp.8 :setMotionMode;
+        %tmp.10 = "locate";
+        invoke %tmp.8 %tmp.9(%tmp.10);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 92 12 ]
+        symbol [ WatchUi %tmp.11 92 12 19 ];
+        %tmp.11 = getm $.Toybox.WatchUi;
+        symbol [ switchToView %tmp.12 92 20 32 ];
+        %tmp.12 = getv function %tmp.11 :switchToView;
+        symbol [ HCI_LocateBallView %tmp.16 92 37 55 ];
+        %tmp.16 = getv ? :HCI_LocateBallView;
+        %tmp.13 = newc %tmp.16 ();
+        symbol [ HCI_LocateDelegate %tmp.20 92 63 81 ];
+        %tmp.20 = getv ? :HCI_LocateDelegate;
+        %tmp.17 = newc %tmp.20 ();
+        symbol [ WatchUi %tmp.21 92 85 92 ];
+        %tmp.21 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.22 92 93 103 ];
+        %tmp.22 = getv %tmp.21 :SLIDE_LEFT;
+        invoke %tmp.11 %tmp.12(%tmp.13, %tmp.17, %tmp.22);
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_90_35_93_8_stop:
+        goto @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_90_8_93_8_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_90_8_93_8_if_end:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 94 8 ]
+        %tmp.23 = true;
+        ret %tmp.23;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_89_35_95_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 97; @symbol_functiondef = [onBack,97,13,19]; @symbol_return<0> = [Boolean,97,25,32]; ]
+    function onBack() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_97_33_100_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 98 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 98 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ returnToStart %tmp.4 98 17 30 ];
+        %tmp.4 = getv function %tmp.3 :returnToStart;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 99 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_97_33_100_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 104; @symbol_classdef = [HCI_LocateDelegate,104,6,24]; @symbol_extends<0> = [WatchUi,104,33,40]; @symbol_extends<1> = [BehaviorDelegate,104,41,57]; ]
+class HCI_LocateDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 104; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 104; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 106; @symbol_functiondef = [initialize,106,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_106_26_108_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 107 8 ]
+        symbol [ BehaviorDelegate %tmp.2 107 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 107 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_106_26_108_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 110; @symbol_functiondef = [onSelect,110,13,21]; @symbol_return<0> = [Boolean,110,27,34]; ]
+    function onSelect() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_110_35_120_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 111 8 ]
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_111_8_118_8_if_stmt:
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 111 12 18 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ setBallHere %tmp.4 111 21 32 ];
+        %tmp.4 = getv function %tmp.3 :setBallHere;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        bf %tmp.5 @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_111_8_118_8_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_111_8_118_8_if_true:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_111_36_118_8_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 112 12 ]
+        %tmp.6 = self;
+        symbol [ getApp %tmp.7 112 12 18 ];
+        %tmp.7 = getv function %tmp.6 :getApp;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        symbol [ setMotionMode %tmp.9 112 21 34 ];
+        %tmp.9 = getv function %tmp.8 :setMotionMode;
+        %tmp.10 = "distance";
+        invoke %tmp.8 %tmp.9(%tmp.10);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 113 12 ]
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_12_117_12_if_stmt:
+        %tmp.11 = self;
+        symbol [ getApp %tmp.12 113 16 22 ];
+        %tmp.12 = getv function %tmp.11 :getApp;
+        %tmp.13 = invoke %tmp.11 %tmp.12();
+        symbol [ isFreePlay %tmp.14 113 25 35 ];
+        %tmp.14 = getv function %tmp.13 :isFreePlay;
+        %tmp.15 = invoke %tmp.13 %tmp.14();
+        bf %tmp.15 @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_12_117_12_if_else_false;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_12_117_12_if_true:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_39_115_12_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 114 16 ]
+        symbol [ WatchUi %tmp.16 114 16 23 ];
+        %tmp.16 = getm $.Toybox.WatchUi;
+        symbol [ switchToView %tmp.17 114 24 36 ];
+        %tmp.17 = getv function %tmp.16 :switchToView;
+        symbol [ HCI_FreePlayDistanceView %tmp.21 114 41 65 ];
+        %tmp.21 = getv ? :HCI_FreePlayDistanceView;
+        %tmp.18 = newc %tmp.21 ();
+        symbol [ HCI_FreePlayDistanceDelegate %tmp.25 114 73 101 ];
+        %tmp.25 = getv ? :HCI_FreePlayDistanceDelegate;
+        %tmp.22 = newc %tmp.25 ();
+        symbol [ WatchUi %tmp.26 114 105 112 ];
+        %tmp.26 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.27 114 113 123 ];
+        %tmp.27 = getv %tmp.26 :SLIDE_LEFT;
+        invoke %tmp.16 %tmp.17(%tmp.18, %tmp.22, %tmp.27);
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_39_115_12_stop:
+        goto @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_12_117_12_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_12_117_12_if_else_false:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_115_19_117_12_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 116 16 ]
+        symbol [ WatchUi %tmp.28 116 16 23 ];
+        %tmp.28 = getm $.Toybox.WatchUi;
+        symbol [ switchToView %tmp.29 116 24 36 ];
+        %tmp.29 = getv function %tmp.28 :switchToView;
+        symbol [ HCI_DistanceView %tmp.33 116 41 57 ];
+        %tmp.33 = getv ? :HCI_DistanceView;
+        %tmp.30 = newc %tmp.33 ();
+        symbol [ HCI_DistanceDelegate %tmp.37 116 65 85 ];
+        %tmp.37 = getv ? :HCI_DistanceDelegate;
+        %tmp.34 = newc %tmp.37 ();
+        symbol [ WatchUi %tmp.38 116 89 96 ];
+        %tmp.38 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.39 116 97 107 ];
+        %tmp.39 = getv %tmp.38 :SLIDE_LEFT;
+        invoke %tmp.28 %tmp.29(%tmp.30, %tmp.34, %tmp.39);
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_115_19_117_12_stop:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_113_12_117_12_if_end:
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_111_36_118_8_stop:
+        goto @C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_111_8_118_8_if_end;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_111_8_118_8_if_end:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 119 8 ]
+        %tmp.40 = true;
+        ret %tmp.40;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_110_35_120_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 122; @symbol_functiondef = [onBack,122,13,19]; @symbol_return<0> = [Boolean,122,25,32]; ]
+    function onBack() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_122_33_125_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 123 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 123 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ returnToStart %tmp.4 123 17 30 ];
+        %tmp.4 = getv function %tmp.3 :returnToStart;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 124 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_122_33_125_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 129; @symbol_classdef = [HCI_DistanceDelegate,129,6,26]; @symbol_extends<0> = [WatchUi,129,35,42]; @symbol_extends<1> = [BehaviorDelegate,129,43,59]; ]
+class HCI_DistanceDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 129; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 129; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 131; @symbol_functiondef = [initialize,131,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_131_26_133_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 132 8 ]
+        symbol [ BehaviorDelegate %tmp.2 132 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 132 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_131_26_133_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 135; @symbol_functiondef = [onSelect,135,13,21]; @symbol_return<0> = [Boolean,135,27,34]; ]
+    function onSelect() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_135_35_140_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 136 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 136 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ changeHole %tmp.4 136 17 27 ];
+        %tmp.4 = getv function %tmp.3 :changeHole;
+        %tmp.5 = 1;
+        invoke %tmp.3 %tmp.4(%tmp.5);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 137 8 ]
+        %tmp.6 = self;
+        symbol [ getApp %tmp.7 137 8 14 ];
+        %tmp.7 = getv function %tmp.6 :getApp;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        symbol [ setMotionMode %tmp.9 137 17 30 ];
+        %tmp.9 = getv function %tmp.8 :setMotionMode;
+        %tmp.10 = "start";
+        invoke %tmp.8 %tmp.9(%tmp.10);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 138 8 ]
+        symbol [ WatchUi %tmp.11 138 8 15 ];
+        %tmp.11 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.12 138 16 23 ];
+        %tmp.12 = getv function %tmp.11 :popView;
+        symbol [ WatchUi %tmp.13 138 24 31 ];
+        %tmp.13 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_RIGHT %tmp.14 138 32 43 ];
+        %tmp.14 = getv %tmp.13 :SLIDE_RIGHT;
+        invoke %tmp.11 %tmp.12(%tmp.14);
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 139 8 ]
+        %tmp.15 = true;
+        ret %tmp.15;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_135_35_140_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 142; @symbol_functiondef = [onBack,142,13,19]; @symbol_return<0> = [Boolean,142,25,32]; ]
+    function onBack() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_142_33_145_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 143 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 143 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ returnToStart %tmp.4 143 17 30 ];
+        %tmp.4 = getv function %tmp.3 :returnToStart;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 144 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_142_33_145_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 148; @symbol_classdef = [HCI_FreePlayDistanceDelegate,148,6,34]; @symbol_extends<0> = [WatchUi,148,43,50]; @symbol_extends<1> = [BehaviorDelegate,148,51,67]; ]
+class HCI_FreePlayDistanceDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 148; ]
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 148; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 150; @symbol_functiondef = [initialize,150,13,23]; ]
+    function initialize() as Void {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_150_26_152_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 151 8 ]
+        symbol [ BehaviorDelegate %tmp.2 151 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 151 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_150_26_152_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 154; @symbol_functiondef = [onSelect,154,13,21]; @symbol_return<0> = [Boolean,154,27,34]; ]
+    function onSelect() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_154_35_157_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 155 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 155 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ continueFreePlay %tmp.4 155 17 33 ];
+        %tmp.4 = getv function %tmp.3 :continueFreePlay;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 156 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_154_35_157_4_stop:
+    }
+    [ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 159; @symbol_functiondef = [onBack,159,13,19]; @symbol_return<0> = [Boolean,159,25,32]; ]
+    function onBack() as Boolean {
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_159_33_162_4_start:
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 160 8 ]
+        %tmp.1 = self;
+        symbol [ getApp %tmp.2 160 8 14 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ continueFreePlay %tmp.4 160 17 33 ];
+        %tmp.4 = getv function %tmp.3 :continueFreePlay;
+        invoke %tmp.3 %tmp.4();
+[ "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc" 161 8 ]
+        %tmp.5 = true;
+        ret %tmp.5;
+C__Users_corbi_OneDrive___University_of_Nebraska_UNO_CSCI_4250_Human_Computer_Interaction_UNOGarminGolfer_source_HCI_StartDelegate_mc_159_33_162_4_stop:
+    }
+}
+[ @file = "C:\Users\corbi\OneDrive - University of Nebraska\UNO\CSCI 4250 Human Computer Interaction\UNOGarminGolfer\source\HCI-StartDelegate.mc"; @line = 1; ]
+<init> {
+}
