@@ -109,7 +109,7 @@ class HCI_GOLFApp extends Application.AppBase {
     }
 
     function returnToStart() as Void {
-        if (gameMode == "freeplay") {
+        if (gameMode.equals("freeplay")) {
             setMotionMode("mode");
         } else {
             setMotionMode("start");
@@ -144,7 +144,7 @@ class HCI_GOLFApp extends Application.AppBase {
     }
 
     function isFreePlay() as Boolean {
-        return gameMode == "freeplay";
+        return gameMode.equals("freeplay");
     }
 
     function resetFreePlayShot() as Void {
@@ -229,7 +229,7 @@ class HCI_GOLFApp extends Application.AppBase {
             return;
         }
 
-        if (motionMode == "clubs") {
+        if (motionMode.equals("clubs")) {
             if (motionClubTilt == 0) {
                 if (rollDelta >= 25.0) {
                     motionClubTilt = 1;
@@ -278,28 +278,28 @@ class HCI_GOLFApp extends Application.AppBase {
     }
 
     function advanceMotionFlow() as Void {
-        if (motionMode == "mode") {
+        if (motionMode.equals("mode")) {
             startSelectedMode();
-        } else if (motionMode == "start") {
+        } else if (motionMode.equals("start")) {
             setMotionMode("clubs");
             WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
-        } else if (motionMode == "clubs") {
+        } else if (motionMode.equals("clubs")) {
             setMotionMode("track");
             WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
-        } else if (motionMode == "track") {
+        } else if (motionMode.equals("track")) {
             if (!recordShot()) { return; }
             setMotionMode("locate");
             WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
-        } else if (motionMode == "locate") {
+        } else if (motionMode.equals("locate")) {
             if (!setBallHere()) { return; }
             setMotionMode("distance");
-            if (gameMode == "freeplay") {
+            if (gameMode.equals("freeplay")) {
                 WatchUi.switchToView(new HCI_FreePlayDistanceView(), new HCI_FreePlayDistanceDelegate(), WatchUi.SLIDE_LEFT);
             } else {
                 WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
             }
-        } else if (motionMode == "distance") {
-            if (gameMode == "freeplay") {
+        } else if (motionMode.equals("distance")) {
+            if (gameMode.equals("freeplay")) {
                 continueFreePlay();
             } else {
                 setMotionMode("start");
@@ -331,7 +331,7 @@ class HCI_GOLFApp extends Application.AppBase {
         } else {
             shotYards = null;
         }
-        if (gameMode == "freeplay") {
+        if (gameMode.equals("freeplay")) {
             result = null;
         } else {
             var idx = hole - 1;

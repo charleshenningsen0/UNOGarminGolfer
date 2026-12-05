@@ -108,9 +108,11 @@ class HCI_LocateDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        if (getApp().setBallHere()) {
-            getApp().setMotionMode("distance");
-            if (getApp().isFreePlay()) {
+        var app = getApp();
+        if (app.setBallHere()) {
+            var freePlay = app.isFreePlay();
+            app.setMotionMode("distance");
+            if (freePlay) {
                 WatchUi.switchToView(new HCI_FreePlayDistanceView(), new HCI_FreePlayDistanceDelegate(), WatchUi.SLIDE_LEFT);
             } else {
                 WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
