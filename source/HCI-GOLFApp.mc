@@ -19,6 +19,7 @@ class HCI_GOLFApp extends Application.AppBase {
     const DEMO_CARRY = [245, 220, 178, 154, 95];
     const DEMO_GREEN_YARDS = 15;  // distance left after reaching the green
     const MODE_COUNT = 3;
+    const DEMO_LAST_HOLE = 3;   // demo round length
     const PUTTER_INDEX = 5;
 
     // Demo mode: hole 1 played with mock distances instead of GPS.
@@ -28,6 +29,9 @@ class HCI_GOLFApp extends Application.AppBase {
     var demoShots = 0;
     var demoPutts = 2;
     var demoGreenChoice = 0;   // 0 = YES, 1 = NO
+    var demoRoundStrokes = 0;
+    var demoRoundPar = 0;
+    var demoHoleStrokes = [0, 0, 0, 0, 0];   // strokes per hole, for the round table
 
     var hole     = 1;
     var gameMode = "mode";
@@ -133,8 +137,7 @@ class HCI_GOLFApp extends Application.AppBase {
         if (selectedModeIndex == 2) {
             gameMode = "demo";
             isDemo = true;
-            hole = 1;
-            demoReset();
+            demoStartRound();
             setMotionMode("start");
             WatchUi.pushView(new HCI_StartHoleView(), new HCI_StartDelegate(), WatchUi.SLIDE_UP);
         } else if (selectedModeIndex == 0) {
@@ -300,8 +303,18 @@ class HCI_GOLFApp extends Application.AppBase {
 
     // ---------------- demo mode ----------------
 
-    function demoReset() as Void {
-        demoRemaining = YARDS[0];
+    // Starts a new demo round at hole 1.
+    function demoStartRound() as Void {
+        hole = FIRST_HOLE;
+        demoRoundStrokes = 0;
+        demoRoundPar = 0;
+        demoHoleStrokes = [0, 0, 0, 0, 0];
+        demoStartHole();
+    }
+
+    // Resets the per-hole state for the current hole.
+    function demoStartHole() as Void {
+        demoRemaining = YARDS[hole - 1];
         demoOnGreen = false;
         demoShots = 0;
         demoPutts = 2;
@@ -359,7 +372,7 @@ class HCI_GOLFApp extends Application.AppBase {
 
     function demoScoreText() as String {
         var strokes = demoStrokes();
-        var diff = strokes - PARS[0];
+        var diff = strokes - PARS[hole - 1];
         if (strokes == 1) { return "HOLE IN ONE"; }
         if (diff <= -3) { return "ALBATROSS"; }
         if (diff == -2) { return "EAGLE"; }
@@ -370,12 +383,35 @@ class HCI_GOLFApp extends Application.AppBase {
         return "+" + diff.toString();
     }
 
+    // Adds the finished hole to the round totals, then shows the next hole or the round summary.
+    function demoNextHole() as Void {
+        demoHoleStrokes[hole - 1] = demoStrokes();
+        demoRoundStrokes += demoStrokes();
+        demoRoundPar += PARS[hole - 1];
+        if (hole >= DEMO_LAST_HOLE) {
+            setMotionMode("round");
+            WatchUi.switchToView(new HCI_DemoRoundView(), new HCI_DemoRoundDelegate(), WatchUi.SLIDE_LEFT);
+        } else {
+            hole++;
+            demoStartHole();
+            setMotionMode("start");
+            WatchUi.switchToView(new HCI_StartHoleView(), new HCI_StartDelegate(), WatchUi.SLIDE_LEFT);
+        }
+    }
+
+    function demoRoundText() as String {
+        var diff = demoRoundStrokes - demoRoundPar;
+        if (diff == 0) { return "EVEN PAR"; }
+        if (diff > 0) { return "+" + diff.toString(); }
+        return diff.toString();
+    }
+
     // Leaves demo mode and returns to the mode menu (Start hole is under the current view).
     function demoExit() as Void {
         isDemo = false;
         gameMode = "mode";
         setMotionMode("mode");
-        demoReset();
+        demoStartRound();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }

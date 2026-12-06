@@ -144,36 +144,131 @@ class HCI_DemoScoreView extends WatchUi.View {
     }
 
     function onUpdate(dc as Dc) as Void {
+        var w = dc.getWidth();
         var h = dc.getHeight();
-        var cx = dc.getWidth() / 2;
+        var cx = w / 2;
         var app = getApp();
 
         dc.setColor(0x0B0C0A, 0x0B0C0A);
         dc.clear();
 
         dc.setColor(0x8A8C86, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 16 / 100, Graphics.FONT_XTINY, "HOLE 1 COMPLETE",
+        dc.drawText(cx, h * 13 / 100, Graphics.FONT_XTINY, "HOLE " + app.hole.toString() + " COMPLETE",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(0xF2F2F0, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 40 / 100, Graphics.FONT_NUMBER_HOT, app.demoStrokes().toString(),
+        dc.drawText(cx, h * 32 / 100, Graphics.FONT_NUMBER_HOT, app.demoStrokes().toString(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
+        var shotWord = (app.demoShots == 1) ? " SHOT + " : " SHOTS + ";
+        var puttWord = (app.demoPutts == 1) ? " PUTT" : " PUTTS";
         dc.setColor(0x8A8C86, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 60 / 100, Graphics.FONT_XTINY,
-            "STROKES | PAR " + app.PARS[0].toString(),
+        dc.drawText(cx, h * 50 / 100, Graphics.FONT_XTINY,
+            "STROKES | PAR " + app.PARS[app.hole - 1].toString(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, h * 68 / 100, Graphics.FONT_XTINY,
-            app.demoShots.toString() + " SHOTS + " + app.demoPutts.toString() + " PUTTS",
+        dc.drawText(cx, h * 57 / 100, Graphics.FONT_XTINY,
+            app.demoShots.toString() + shotWord + app.demoPutts.toString() + puttWord,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(0xCCFF66, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 80 / 100, Graphics.FONT_SMALL, app.demoScoreText(),
+        dc.drawText(cx, h * 67 / 100, Graphics.FONT_SMALL, app.demoScoreText(),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        // Next button, same look as START on the hole screen
+        var label = "NEXT HOLE";
+        if (app.hole >= app.DEMO_LAST_HOLE) { label = "SUMMARY"; }
+        var btnW = w * 52 / 100;
+        var btnH = h * 11 / 100;
+        var btnX = cx - btnW / 2;
+        var btnY = h * 78 / 100;
+        dc.setColor(0xCCFF66, 0x0B0C0A);
+        dc.fillRoundedRectangle(btnX, btnY, btnW, btnH, btnH / 2);
+        dc.setColor(0x0B0C0A, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, btnY + btnH / 2, Graphics.FONT_XTINY, label,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }
 
 class HCI_DemoScoreDelegate extends WatchUi.BehaviorDelegate {
+
+    function initialize() {
+        BehaviorDelegate.initialize();
+    }
+
+    function onSelect() as Boolean {
+        getApp().demoNextHole();
+        return true;
+    }
+
+    function onBack() as Boolean {
+        getApp().demoExit();
+        return true;
+    }
+}
+
+class HCI_DemoRoundView extends WatchUi.View {
+
+    const MUTED = 0x8A8C86;
+    const WHITE = 0xF2F2F0;
+    const LIME  = 0xCCFF66;
+    const RED   = 0xFF6655;
+
+    function initialize() {
+        View.initialize();
+    }
+
+    function onUpdate(dc as Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var cx = w / 2;
+        var app = getApp();
+        var c1 = w * 32 / 100;   // HOLE column
+        var c2 = w * 50 / 100;   // PAR column
+        var c3 = w * 68 / 100;   // SCORE column
+        var j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+
+        dc.setColor(0x0B0C0A, 0x0B0C0A);
+        dc.clear();
+
+        dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 13 / 100, Graphics.FONT_XTINY, "ROUND COMPLETE", j);
+
+        // Column headers
+        dc.drawText(c1, h * 27 / 100, Graphics.FONT_XTINY, "HOLE", j);
+        dc.drawText(c2, h * 27 / 100, Graphics.FONT_XTINY, "PAR", j);
+        dc.drawText(c3, h * 27 / 100, Graphics.FONT_XTINY, "SCORE", j);
+
+        // One row per hole
+        for (var i = 0; i < app.DEMO_LAST_HOLE; i++) {
+            var y = h * (38 + i * 10) / 100;
+            var par = app.PARS[i];
+            var score = app.demoHoleStrokes[i];
+            dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(c1, y, Graphics.FONT_XTINY, (i + 1).toString(), j);
+            dc.drawText(c2, y, Graphics.FONT_XTINY, par.toString(), j);
+            if (score < par) { dc.setColor(LIME, Graphics.COLOR_TRANSPARENT); }
+            else if (score > par) { dc.setColor(RED, Graphics.COLOR_TRANSPARENT); }
+            dc.drawText(c3, y, Graphics.FONT_XTINY, score.toString(), j);
+        }
+
+        // Divider and total row
+        var yLine = h * 66 / 100;
+        dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawLine(w * 24 / 100, yLine, w * 76 / 100, yLine);
+        var yTotal = h * 73 / 100;
+        dc.drawText(c1, yTotal, Graphics.FONT_XTINY, "TOTAL", j);
+        dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(c2, yTotal, Graphics.FONT_XTINY, app.demoRoundPar.toString(), j);
+        dc.drawText(c3, yTotal, Graphics.FONT_XTINY, app.demoRoundStrokes.toString(), j);
+
+        // Result against par
+        dc.setColor(LIME, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 86 / 100, Graphics.FONT_XTINY, app.demoRoundText(), j);
+    }
+}
+
+class HCI_DemoRoundDelegate extends WatchUi.BehaviorDelegate {
 
     function initialize() {
         BehaviorDelegate.initialize();
