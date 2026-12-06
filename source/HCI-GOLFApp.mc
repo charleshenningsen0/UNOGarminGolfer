@@ -48,13 +48,6 @@ class HCI_GOLFApp extends Application.AppBase {
     var motionPitchBaseline = null;
     var motionRollBaseline = null;
     var motionClubTilt = 0;
-    var motionArmHoldStart = null;
-    var motionArmPeak = 0.0;
-    var motionArmReady = false;
-    var motionArmDropStart = null;
-    var motionArmDropOrigin = 0.0;
-    var motionMustReturnToNeutral = false;
-    var motionCooldownUntil = 0;
     var motionLastSampleTime = 0;
 
     function initialize() {
@@ -94,18 +87,12 @@ class HCI_GOLFApp extends Application.AppBase {
 
     function setMotionMode(mode as String) as Void {
         motionMode = mode;
-        motionArmHoldStart = null;
-        motionArmPeak = 0.0;
-        motionArmReady = false;
-        motionArmDropStart = null;
-        motionArmDropOrigin = 0.0;
-        motionMustReturnToNeutral = false;
         motionClubTilt = 0;
     }
 
     function motionStatusText() as String {
-        if (!motionCalibrated) { return "CALIBRATING - HOLD STILL"; }
-        return "RAISE, HOLD, LOWER TO ADVANCE";
+        if (!motionCalibrated && motionMode.equals("clubs")) { return "HOLD STILL..."; }
+        return "";
     }
 
     function returnToStart() as Void {
@@ -214,98 +201,19 @@ class HCI_GOLFApp extends Application.AppBase {
     }
 
     function processMotionSample(pitch as Float, roll as Float, sampleTime as Number) as Void {
-        var pitchDelta = pitch - motionPitchBaseline;
-        if (pitchDelta < 0) { pitchDelta = -pitchDelta; }
+        if (!motionMode.equals("clubs")) { return; }
         var rollDelta = roll - motionRollBaseline;
 
-        if (motionMustReturnToNeutral) {
-            if (sampleTime >= motionCooldownUntil && pitchDelta < 15.0) {
-                motionMustReturnToNeutral = false;
-                motionArmHoldStart = null;
-                motionArmPeak = 0.0;
-                motionArmReady = false;
-                motionArmDropStart = null;
+        if (motionClubTilt == 0) {
+            if (rollDelta >= 25.0) {
+                motionClubTilt = 1;
+                changeClub(1);
+            } else if (rollDelta <= -25.0) {
+                motionClubTilt = -1;
+                changeClub(-1);
             }
-            return;
-        }
-
-        if (motionMode.equals("clubs")) {
-            if (motionClubTilt == 0) {
-                if (rollDelta >= 25.0) {
-                    motionClubTilt = 1;
-                    changeClub(1);
-                } else if (rollDelta <= -25.0) {
-                    motionClubTilt = -1;
-                    changeClub(-1);
-                }
-            } else if (rollDelta < 12.0 && rollDelta > -12.0) {
-                motionClubTilt = 0;
-            }
-            return;
-        }
-
-        if (pitchDelta >= 35.0) {
-            if (motionArmHoldStart == null) {
-                motionArmHoldStart = sampleTime;
-                motionArmPeak = pitchDelta;
-                motionArmReady = false;
-            } else {
-                if (pitchDelta > motionArmPeak) { motionArmPeak = pitchDelta; }
-                if (sampleTime - motionArmHoldStart >= 700) { motionArmReady = true; }
-            }
-        } else if (pitchDelta < 20.0 && !motionArmReady) {
-            motionArmHoldStart = null;
-            motionArmPeak = 0.0;
-        }
-
-        if (motionArmReady && pitchDelta <= motionArmPeak - 5.0) {
-            if (motionArmDropStart == null) {
-                motionArmDropStart = sampleTime;
-                motionArmDropOrigin = motionArmPeak;
-            } else if (sampleTime - motionArmDropStart > 450) {
-                motionArmHoldStart = null;
-                motionArmPeak = 0.0;
-                motionArmReady = false;
-                motionArmDropStart = null;
-            } else if (motionArmDropOrigin - pitchDelta >= 25.0) {
-                advanceMotionFlow();
-                motionMustReturnToNeutral = true;
-                motionCooldownUntil = sampleTime + 1000;
-            }
-        } else {
-            motionArmDropStart = null;
-        }
-    }
-
-    function advanceMotionFlow() as Void {
-        if (motionMode.equals("mode")) {
-            startSelectedMode();
-        } else if (motionMode.equals("start")) {
-            setMotionMode("clubs");
-            WatchUi.pushView(new HCI_ChooseClubView(), new HCI_ChooseClubDelegate(), WatchUi.SLIDE_UP);
-        } else if (motionMode.equals("clubs")) {
-            setMotionMode("track");
-            WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
-        } else if (motionMode.equals("track")) {
-            if (!recordShot()) { return; }
-            setMotionMode("locate");
-            WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
-        } else if (motionMode.equals("locate")) {
-            if (!setBallHere()) { return; }
-            setMotionMode("distance");
-            if (gameMode.equals("freeplay")) {
-                WatchUi.switchToView(new HCI_FreePlayDistanceView(), new HCI_FreePlayDistanceDelegate(), WatchUi.SLIDE_LEFT);
-            } else {
-                WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
-            }
-        } else if (motionMode.equals("distance")) {
-            if (gameMode.equals("freeplay")) {
-                continueFreePlay();
-            } else {
-                setMotionMode("start");
-                changeHole(1);
-                WatchUi.popView(WatchUi.SLIDE_RIGHT);
-            }
+        } else if (rollDelta < 12.0 && rollDelta > -12.0) {
+            motionClubTilt = 0;
         }
     }
 

@@ -77,7 +77,7 @@ class HCI_DistanceView extends WatchUi.View {
         dc.drawText(cx, yShot, Graphics.FONT_XTINY, app.shotDistanceText(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        var nextPrompt = "RAISE-HOLD-LOWER OR SELECT: NEXT HOLE";
+        var nextPrompt = "SELECT: NEXT HOLE";
         dc.drawText(cx, yMotion, Graphics.FONT_XTINY, nextPrompt,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
