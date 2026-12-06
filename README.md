@@ -124,3 +124,21 @@ java -Xms1g -jar "C:\Users\Eduardo\AppData\Roaming\Garmin\ConnectIQ\Sdks\connect
 ```powershell
 & "C:\Users\Eduardo\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.2.0-2026-06-09-92a1605b2\bin\monkeydo.bat" "bin\HCIGOLF.prg" fr165   
 ```
+
+
+### Run on Garmin, Upload
+
+Create .der developer key
+```Command Pallate in VS: Monkey C: Generate a Devloper Key```
+
+Create .prg file for the whole app
+```Command Pallate in vscode: Monkey C: Build for Device```
+
+or CLI
+```monkeyc -d fr165 -f monkey.jungle -o myapp.prg -y developer_key.der -w -r```
+
+Mac - use OpenMTP, Windows - Not sure
+
+Attach Garmin to Dev laptop through USB
+
+Put .prg file into Garmin's APPS Folder
