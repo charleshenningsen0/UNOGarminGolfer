@@ -41,7 +41,5 @@ class HCI_TrackShotView extends WatchUi.View {
         if (getApp().gpsLat != null) { gpsStatus = "GPS READY"; }
         dc.drawText(cx, h * 79 / 100, Graphics.FONT_XTINY, gpsStatus,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, h * 86 / 100, Graphics.FONT_XTINY, getApp().motionStatusText(),
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }

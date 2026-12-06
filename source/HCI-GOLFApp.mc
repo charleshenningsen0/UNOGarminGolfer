@@ -16,7 +16,7 @@ class HCI_GOLFApp extends Application.AppBase {
     const HCPS  = [13, 15, 11, 5, 9];
 
     // Club table, longest to shortest. Carry drives the recommendation.
-    const CLUBS      = ["Driver", "3-Wood", "5-Iron", "7-Iron", "Pitching Wedge"];
+    const CLUBS      = ["Driver", "3-Wood", "5-Iron", "7-Iron", "Wedge"];
     const CLUB_CARRY = [190, 170, 133, 118, 88];
     const CLUB_TOTAL = [208, 185, 143, 125, 93];
 
@@ -265,10 +265,6 @@ class HCI_GOLFApp extends Application.AppBase {
 
     function clubNameAt(index as Number) as String {
         return CLUBS[index];
-    }
-
-    function clubYardsAt(index as Number) as String {
-        return CLUB_CARRY[index].toString() + " / " + CLUB_TOTAL[index].toString();
     }
 
     // ---------------- shots ----------------

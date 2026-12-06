@@ -28,7 +28,6 @@ class HCI_DistanceView extends WatchUi.View {
 
         var header = "HOLE " + app.hole.toString();
         var yards = "--";
-        var wind  = "-- mph";   // no wind source on the watch yet
 
         if (r != null) {
             // Distance to the mapped green center, rounded to whole yards
@@ -51,9 +50,7 @@ class HCI_DistanceView extends WatchUi.View {
         var yToPin = h * 36 / 100;
         var yMain  = h * 50 / 100;
         var yYards = h * 69 / 100;
-        var yShot  = h * 80 / 100;
-        var yMotion = h * 86 / 100;
-        var yWind  = h * 93 / 100;
+        var yPrompt = h * 86 / 100;
 
         // HOLE label
         dc.setColor(MUTED, BG);
@@ -73,29 +70,16 @@ class HCI_DistanceView extends WatchUi.View {
         dc.drawText(cx, yYards, Graphics.FONT_XTINY, app.unit.toUpper(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
+        // Prompt
         dc.setColor(MUTED, BG);
-        dc.drawText(cx, yShot, Graphics.FONT_XTINY, app.shotDistanceText(),
+        dc.drawText(cx, yPrompt, Graphics.FONT_XTINY, "CHOOSE CLUB",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-
-        var nextPrompt = "SELECT: CHOOSE CLUB";
-        dc.drawText(cx, yMotion, Graphics.FONT_XTINY, nextPrompt,
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-
-        dc.setColor(MUTED, BG);
-        // Wind row
-        var iconS = h * 9 / 100;
-        var iconX = cx - iconS - 6;
-        var iconY = yWind - iconS / 2;
-        drawWindIcon(dc, iconX, iconY, iconS);
-        dc.drawText(iconX + iconS + 6, yWind, Graphics.FONT_XTINY, wind,
-            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 
         // TO PIN label, drawn last so nothing covers it
         dc.setColor(MUTED, BG);
         dc.drawText(cx, yToPin, Graphics.FONT_XTINY, "TO PIN",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        // Debug: categories the watch reads from the loaded hole file
         if (SHOW_DEBUG) {
             dc.setColor(MUTED, BG);
             dc.drawText(cx, h * 95 / 100, Graphics.FONT_XTINY,
