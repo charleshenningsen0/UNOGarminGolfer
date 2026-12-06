@@ -16,20 +16,27 @@ class HCI_ChooseClubView extends WatchUi.View {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var cx = w / 2;
-        var rowH = h * 12 / 100;
-        var rowW = w * 62 / 100;
+        var rowH = h * 10 / 100;
+        var rowW = w * 70 / 100;
         var rowX = cx - rowW / 2;
-        var startY = h * 39 / 100;
+        var startY = h * 46 / 100;
         var app = getApp();
 
         dc.setColor(BG, BG);
         dc.clear();
 
         dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 16 / 100, Graphics.FONT_XTINY, "CHOOSE CLUB",
+        dc.drawText(cx, h * 12 / 100, Graphics.FONT_XTINY, "CHOOSE CLUB",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, h * 25 / 100, Graphics.FONT_XTINY, "TILT LEFT OR RIGHT TO SCROLL",
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        var rec = app.recommendedClubText();
+        if (rec.length() > 0) {
+            dc.setColor(LIME, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(cx, h * 21 / 100, Graphics.FONT_XTINY, rec,
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+
+        dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, h * 31 / 100, Graphics.FONT_XTINY, app.motionStatusText(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
@@ -43,9 +50,9 @@ class HCI_ChooseClubView extends WatchUi.View {
                 dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
             }
 
-            dc.drawText(rowX + rowW * 10 / 100, y, Graphics.FONT_XTINY, app.clubNameAt(i),
+            dc.drawText(rowX + rowW * 8 / 100, y, Graphics.FONT_XTINY, app.clubNameAt(i),
                 Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
-            dc.drawText(rowX + rowW * 90 / 100, y, Graphics.FONT_XTINY, app.clubYardsAt(i),
+            dc.drawText(rowX + rowW * 92 / 100, y, Graphics.FONT_XTINY, app.clubYardsAt(i),
                 Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
         }
     }
