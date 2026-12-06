@@ -14,8 +14,20 @@ class HCI_GOLFApp extends Application.AppBase {
     const PARS  = [4, 3, 4, 4, 3];
     const YARDS = [280, 130, 344, 349, 175];
     const HCPS  = [13, 15, 11, 5, 9];
-    const CLUBS = ["Driver", "3 Wood", "5 Iron", "7 Iron", "Wedge"];
-    const CLUB_YARDS = ["245 yd", "220 yd", "178 yd", "154 yd", "95 yd"];
+    const CLUBS = ["Driver", "3 Wood", "5 Iron", "7 Iron", "Wedge", "Putter"];
+    const CLUB_YARDS = ["245 yd", "220 yd", "178 yd", "154 yd", "95 yd", ""];
+    const DEMO_CARRY = [245, 220, 178, 154, 95];
+    const DEMO_GREEN_YARDS = 15;  // distance left after reaching the green
+    const MODE_COUNT = 3;
+    const PUTTER_INDEX = 5;
+
+    // Demo mode: hole 1 played with mock distances instead of GPS.
+    var isDemo = false;
+    var demoRemaining = 280;
+    var demoOnGreen = false;
+    var demoShots = 0;
+    var demoPutts = 2;
+    var demoGreenChoice = 0;   // 0 = YES, 1 = NO
 
     var hole     = 1;
     var gameMode = "mode";
@@ -105,18 +117,27 @@ class HCI_GOLFApp extends Application.AppBase {
     }
 
     function returnToModeSelect() as Void {
+        isDemo = false;
         gameMode = "mode";
         setMotionMode("mode");
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 
     function changeModeSelection(step as Number) as Void {
-        selectedModeIndex = (selectedModeIndex + step + 2) % 2;
+        selectedModeIndex = (selectedModeIndex + step + MODE_COUNT) % MODE_COUNT;
         WatchUi.requestUpdate();
     }
 
     function startSelectedMode() as Void {
-        if (selectedModeIndex == 0) {
+        isDemo = false;
+        if (selectedModeIndex == 2) {
+            gameMode = "demo";
+            isDemo = true;
+            hole = 1;
+            demoReset();
+            setMotionMode("start");
+            WatchUi.pushView(new HCI_StartHoleView(), new HCI_StartDelegate(), WatchUi.SLIDE_UP);
+        } else if (selectedModeIndex == 0) {
             gameMode = "elmwood";
             loadHole();
             setMotionMode("start");
@@ -159,7 +180,8 @@ class HCI_GOLFApp extends Application.AppBase {
 
     function modeNameAt(index as Number) as String {
         if (index == 0) { return "ELMWOOD COURSE"; }
-        return "FREE PLAY";
+        if (index == 1) { return "FREE PLAY"; }
+        return "DEMO";
     }
 
     function onSensorData(data as Sensor.SensorData) as Void {
@@ -261,8 +283,8 @@ class HCI_GOLFApp extends Application.AppBase {
 
     function changeClub(step as Number) as Void {
         selectedClubIndex = selectedClubIndex + step;
-        if (selectedClubIndex >= CLUBS.size()) { selectedClubIndex = 0; }
-        if (selectedClubIndex < 0) { selectedClubIndex = CLUBS.size() - 1; }
+        if (selectedClubIndex >= clubCount()) { selectedClubIndex = 0; }
+        if (selectedClubIndex < 0) { selectedClubIndex = clubCount() - 1; }
         WatchUi.requestUpdate();
     }
 
@@ -270,8 +292,92 @@ class HCI_GOLFApp extends Application.AppBase {
         return CLUBS[selectedClubIndex];
     }
 
+    // The Putter is only offered in demo mode.
     function clubCount() as Number {
-        return CLUBS.size();
+        if (isDemo) { return CLUBS.size(); }
+        return CLUBS.size() - 1;
+    }
+
+    // ---------------- demo mode ----------------
+
+    function demoReset() as Void {
+        demoRemaining = YARDS[0];
+        demoOnGreen = false;
+        demoShots = 0;
+        demoPutts = 2;
+        demoGreenChoice = 0;
+        shotYards = null;
+        selectedClubIndex = 3;
+    }
+
+    function isPutterSelected() as Boolean {
+        return selectedClubIndex == PUTTER_INDEX;
+    }
+
+    // Mock shot: the club's carry. If it reaches the green, the ball stops 15 yd from
+    // the pin and the shot distance is the distance actually traveled.
+    function demoHit() as Void {
+        var carry = DEMO_CARRY[selectedClubIndex];
+        shotClubName = selectedClubName();
+        demoShots++;
+        if (carry >= demoRemaining - DEMO_GREEN_YARDS) {
+            var traveled = demoRemaining - DEMO_GREEN_YARDS;
+            if (traveled < 1) { traveled = demoRemaining; }
+            if (traveled > carry) { traveled = carry; }
+            shotYards = traveled;
+            demoOnGreen = true;
+            demoRemaining = DEMO_GREEN_YARDS;
+        } else {
+            shotYards = carry;
+            demoRemaining = demoRemaining - carry;
+        }
+    }
+
+    function demoDistanceValue() as String {
+        return demoRemaining.toString();
+    }
+
+    function demoUnitText() as String {
+        return "YARDS";
+    }
+
+    function demoChangePutts(step as Number) as Void {
+        demoPutts = demoPutts + step;
+        if (demoPutts > 5) { demoPutts = 1; }
+        if (demoPutts < 1) { demoPutts = 5; }
+        WatchUi.requestUpdate();
+    }
+
+    function demoToggleGreenChoice() as Void {
+        demoGreenChoice = 1 - demoGreenChoice;
+        WatchUi.requestUpdate();
+    }
+
+    function demoStrokes() as Number {
+        return demoShots + demoPutts;
+    }
+
+    function demoScoreText() as String {
+        var strokes = demoStrokes();
+        var diff = strokes - PARS[0];
+        if (strokes == 1) { return "HOLE IN ONE"; }
+        if (diff <= -3) { return "ALBATROSS"; }
+        if (diff == -2) { return "EAGLE"; }
+        if (diff == -1) { return "BIRDIE"; }
+        if (diff == 0) { return "PAR"; }
+        if (diff == 1) { return "BOGEY"; }
+        if (diff == 2) { return "DOUBLE BOGEY"; }
+        return "+" + diff.toString();
+    }
+
+    // Leaves demo mode and returns to the mode menu (Start hole is under the current view).
+    function demoExit() as Void {
+        isDemo = false;
+        gameMode = "mode";
+        setMotionMode("mode");
+        demoReset();
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 
     function clubNameAt(index as Number) as String {

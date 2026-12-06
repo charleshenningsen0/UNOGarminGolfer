@@ -39,6 +39,7 @@ class HCI_TrackShotView extends WatchUi.View {
         dc.setColor(MUTED, Graphics.COLOR_TRANSPARENT);
         var gpsStatus = "WAITING FOR GPS";
         if (getApp().gpsLat != null) { gpsStatus = "GPS READY"; }
+        if (getApp().isDemo) { gpsStatus = "DEMO"; }
         dc.drawText(cx, h * 79 / 100, Graphics.FONT_XTINY, gpsStatus,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.drawText(cx, h * 86 / 100, Graphics.FONT_XTINY, getApp().motionStatusText(),

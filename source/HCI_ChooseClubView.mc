@@ -16,11 +16,16 @@ class HCI_ChooseClubView extends WatchUi.View {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var cx = w / 2;
+        var app = getApp();
         var rowH = h * 12 / 100;
         var rowW = w * 62 / 100;
-        var rowX = cx - rowW / 2;
         var startY = h * 39 / 100;
-        var app = getApp();
+        if (app.clubCount() > 5) {
+            rowH = h * 10 / 100;
+            rowW = w * 58 / 100;
+            startY = h * 41 / 100;
+        }
+        var rowX = cx - rowW / 2;
 
         dc.setColor(BG, BG);
         dc.clear();

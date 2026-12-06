@@ -41,6 +41,15 @@ class HCI_DistanceView extends WatchUi.View {
             }
         }
 
+        var unitLabel = app.unit.toUpper();
+        var nextPrompt = "SELECT: NEXT HOLE";
+        if (app.isDemo) {
+            header = "SHOT " + app.demoShots.toString();
+            yards = app.demoDistanceValue();
+            unitLabel = app.demoUnitText();
+            nextPrompt = "SELECT: CONTINUE";
+        }
+
         dc.setColor(BG, BG);
         dc.clear();
 
@@ -70,14 +79,13 @@ class HCI_DistanceView extends WatchUi.View {
 
         // Unit label
         dc.setColor(LIME, BG);
-        dc.drawText(cx, yYards, Graphics.FONT_XTINY, app.unit.toUpper(),
+        dc.drawText(cx, yYards, Graphics.FONT_XTINY, unitLabel,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(MUTED, BG);
         dc.drawText(cx, yShot, Graphics.FONT_XTINY, app.shotDistanceText(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        var nextPrompt = "SELECT: NEXT HOLE";
         dc.drawText(cx, yMotion, Graphics.FONT_XTINY, nextPrompt,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 

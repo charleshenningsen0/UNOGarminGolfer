@@ -15,11 +15,13 @@ class HCI_StartDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onNextPage() as Boolean {
+        if (getApp().isDemo) { return true; }
         getApp().changeHole(1);
         return true;
     }
 
     function onPreviousPage() as Boolean {
+        if (getApp().isDemo) { return true; }
         getApp().changeHole(-1);
         return true;
     }
@@ -59,6 +61,11 @@ class HCI_ChooseClubDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
+        if (getApp().isDemo && getApp().isPutterSelected()) {
+            getApp().setMotionMode("putts");
+            WatchUi.switchToView(new HCI_DemoPuttView(), new HCI_DemoPuttDelegate(), WatchUi.SLIDE_LEFT);
+            return true;
+        }
         getApp().setMotionMode("track");
         WatchUi.switchToView(new HCI_TrackShotView(), new HCI_TrackShotDelegate(), WatchUi.SLIDE_LEFT);
         return true;
@@ -87,6 +94,12 @@ class HCI_TrackShotDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
+        if (getApp().isDemo) {
+            getApp().demoHit();
+            getApp().setMotionMode("distance");
+            WatchUi.switchToView(new HCI_DistanceView(), new HCI_DistanceDelegate(), WatchUi.SLIDE_LEFT);
+            return true;
+        }
         if (getApp().recordShot()) {
             getApp().setMotionMode("locate");
             WatchUi.switchToView(new HCI_LocateBallView(), new HCI_LocateDelegate(), WatchUi.SLIDE_LEFT);
@@ -135,6 +148,11 @@ class HCI_DistanceDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
+        if (getApp().isDemo) {
+            getApp().setMotionMode("green");
+            WatchUi.switchToView(new HCI_DemoGreenView(), new HCI_DemoGreenDelegate(), WatchUi.SLIDE_LEFT);
+            return true;
+        }
         getApp().changeHole(1);
         getApp().setMotionMode("start");
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
