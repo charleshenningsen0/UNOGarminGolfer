@@ -51,8 +51,8 @@ module GolfGeo {
     function r1(v) { return Math.round(v * 10.0) / 10.0; }
 
     function toUnit(m, unit) {
-        if (unit == "meters") { return m; }
-        if (unit == "feet") { return m / METERS_PER_FOOT; }
+        if (unit != null && unit.equals("meters")) { return m; }
+        if (unit != null && unit.equals("feet")) { return m / METERS_PER_FOOT; }
         return m / METERS_PER_YARD;
     }
 
@@ -671,7 +671,7 @@ module GolfGeo {
                     "label" => compassDirection(b),
                     "bearing" => r1(b)
                 };
-                if (m["method"] == "fallback_without_mapped_tee") {
+                if (m["method"].equals("fallback_without_mapped_tee")) {
                     result["warnings"].add("No mapped tee or playing line; front and back are approximate.");
                 }
             }
@@ -709,7 +709,8 @@ module GolfGeo {
             if (verified == false && (cat.equals("water") || cat.equals("hazard") || cat.equals("bunker"))) {
                 anyUnverified = true;
             }
-            if (dget(props, "geometry_role") == "reference_point_only_not_water_boundary") {
+            var geometryRole = dget(props, "geometry_role");
+            if (geometryRole != null && geometryRole.equals("reference_point_only_not_water_boundary")) {
                 anyReferenceOnly = true;
             }
             nearby.add({ "category" => cat, "distance" => dist, "verified" => verified });
