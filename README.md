@@ -114,31 +114,50 @@ On a physical FR165, keep your wrist still in its normal lowered position for ab
 - Course geometry: OpenStreetMap, cleaned and exported per hole.
 - Par, yardage, and stroke index: Elmwood Park scorecard (holes 1 to 5).
 
+## Project Milestones
 
-## Compile
-```powershell
-java -Xms1g -jar "C:\Users\Eduardo\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.2.0-2026-06-09-92a1605b2\bin\monkeybrains.jar" -o bin\HCIGOLF.prg -f monkey.jungle -y "C:\Users\Eduardo\OneDrive - University of Nebraska\Fall 2026\CSCI 4250\developer_key" -d fr165 -w
+Milestones use the dates below as inclusive endpoints. Each milestone covers commits since the previous milestone. Commit counts and summaries are based on the project's `main` branch history.
+
+### M1 — October 22 (3 commits)
+
+- Prototyped golf-distance calculations in Python and documented the distance project.
+- Tested the watch interface with fake data.
+
+### M2 — November 3 (0 commits)
+
+- No commits were recorded in this period.
+
+### M3 — November 17 (8 commits)
+
+- Selected the Forerunner 165 target and added GPS permission.
+- Cleaned and organized hole data, removed generated compilation files, and updated Git ignore configuration.
+- Added screen navigation, renamed project files, and translated the Python distance calculations into Monkey C with additional functionality.
+- Updated the project README.
+
+### M4 — December 8 (17 commits)
+
+- Completed additional screens and introduced Free Play.
+- Added motion controls while keeping button navigation available.
+- Restored project files, fixed bugs, and made readability and gesture-flow improvements.
+- Added a demo for multiple holes, a summary page, and Garmin upload instructions.
+
+
+## Build and Run
+
+Install the Garmin Connect IQ SDK and add its `bin` directory to your `PATH` so the `monkeyc` and `monkeydo` commands are available. SDK installation paths vary by computer and operating system. Generate a developer key and replace `path/to/developer_key.der` below with its location. Keep the key private and do not commit it to the repository.
+
+Build the app:
+
+```sh
+monkeyc -d fr165 -f monkey.jungle -o bin/HCIGOLF.prg -y path/to/developer_key.der -w
 ```
 
-## Run compilation
-```powershell
-& "C:\Users\Eduardo\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.2.0-2026-06-09-92a1605b2\bin\monkeydo.bat" "bin\HCIGOLF.prg" fr165   
+Run the app in the fr165 simulator:
+
+```sh
+monkeydo bin/HCIGOLF.prg fr165
 ```
 
+To build a release package from the command line, add `-r` to the `monkeyc` command. Alternatively, in VS Code use **Monkey C: Generate a Developer Key** and **Monkey C: Build for Device** from the Command Palette.
 
-### Run on Garmin, Upload
-
-Create .der developer key
-```Command Pallate in VS: Monkey C: Generate a Devloper Key```
-
-Create .prg file for the whole app
-```Command Pallate in vscode: Monkey C: Build for Device```
-
-or CLI
-```monkeyc -d fr165 -f monkey.jungle -o myapp.prg -y developer_key.der -w -r```
-
-Mac - use OpenMTP, Windows - Not sure
-
-Attach Garmin to Dev laptop through USB
-
-Put .prg file into Garmin's APPS Folder
+To install on a physical Garmin, connect the watch to your computer and copy the generated `.prg` file into the watch's `GARMIN/APPS` folder. On macOS, a tool such as OpenMTP may be used for file transfer.
